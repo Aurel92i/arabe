@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabīl — 50 jours pour l'arabe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   Sabīl — thème « nuit du désert » : encre, or, turquoise
+   ========================================================== */
+:root{
+  --bg:#090c18; --bg2:#0e1326; --bg3:#141a33;
+  --panel:rgba(255,255,255,.035); --panel2:rgba(255,255,255,.06); --panel3:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.08); --line2:rgba(226,179,91,.32);
+  --text:#f1eadc; --muted:#a3a5bd; --dim:#6d7090;
+  --gold:#e2b35b; --gold2:#f7d993; --gold3:#a97a28; --goldbg:rgba(226,179,91,.12);
+  --teal:#41cdb7; --tealbg:rgba(65,205,183,.12);
+  --rose:#f2716b; --rosebg:rgba(242,113,107,.12);
+  --violet:#9a88ff;
+  --r:22px; --r2:14px;
+  --shadow:0 30px 80px -30px rgba(0,0,0,.75);
+  --ar:'Amiri','Noto Naskh Arabic','Traditional Arabic','Arabic Typesetting',serif;
+  --kufi:'Reem Kufi','Amiri',serif;
+  --display:'Fraunces',Georgia,serif;
+  --ui:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{
+  font-family:var(--ui);background:var(--bg);color:var(--text);min-height:100vh;
+  display:grid;grid-template-columns:272px minmax(0,1fr);
+  -webkit-font-smoothing:antialiased;line-height:1.5;font-size:15px;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='92' viewBox='0 0 92 92'%3E%3Cg fill='none' stroke='%23e2b35b' stroke-opacity='.075' stroke-width='1'%3E%3Crect x='26' y='26' width='40' height='40'/%3E%3Crect x='26' y='26' width='40' height='40' transform='rotate(45 46 46)'/%3E%3Ccircle cx='46' cy='46' r='9'/%3E%3Cpath d='M0 0L26 26M92 0L66 26M0 92L26 66M92 92L66 66'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 75% 0%,#000 0%,transparent 80%);
+  mask-image:radial-gradient(ellipse 80% 60% at 75% 0%,#000 0%,transparent 80%);
+}
+.bg-glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 520px at 88% -12%,rgba(226,179,91,.16),transparent 60%),
+    radial-gradient(760px 620px at -5% 105%,rgba(65,205,183,.10),transparent 60%),
+    radial-gradient(700px 500px at 45% 55%,rgba(154,136,255,.05),transparent 70%);}
+::selection{background:rgba(226,179,91,.35)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.ar{font-family:var(--ar);direction:rtl;unicode-bidi:isolate;font-feature-settings:"kern","liga","calt"}
+[hidden]{display:none!important}
+.af{color:var(--gold)}
+
+/* ---------- Sidebar ---------- */
+.side{position:sticky;top:0;height:100vh;z-index:5;display:flex;flex-direction:column;gap:26px;
+  padding:28px 18px 20px;border-right:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(14,19,38,.88),rgba(9,12,24,.92));backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 10px}
+.brand-star{width:44px;height:44px;color:var(--gold);flex:none;filter:drop-shadow(0 0 14px rgba(226,179,91,.45))}
+.brand-star svg{width:100%;height:100%;animation:spin 40s linear infinite}
+.brand-txt{display:flex;flex-direction:column;line-height:1.1}
+.brand-ar{font-family:var(--kufi);font-size:30px;color:var(--gold2);letter-spacing:.01em}
+.brand-fr{font-size:11.5px;color:var(--muted);letter-spacing:.06em;margin-top:4px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{position:relative;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:var(--muted);font-weight:600;font-size:14.5px;transition:.2s}
+.nav a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nav a:hover{color:var(--text);background:var(--panel)}
+.nav a.active{color:var(--gold2);background:linear-gradient(90deg,rgba(226,179,91,.16),rgba(226,179,91,.02));box-shadow:inset 0 0 0 1px rgba(226,179,91,.18)}
+.nav a.active::before{content:"";position:absolute;left:-18px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--gold)}
+.nav-badge{margin-left:auto;min-width:22px;height:22px;padding:0 7px;border-radius:11px;background:var(--rose);color:#1a0c0b;font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.nav-badge:empty{display:none}
+.nav-dot{margin-left:auto;width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(65,205,183,.18);display:none}
+.nav-dot.on{display:block;animation:pulse 1.8s infinite}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.mini-prog{padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.mini-row{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.mini-row.small{font-size:12px;color:var(--muted);font-weight:500;margin-top:8px}
+.mini-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.07);margin-top:9px;overflow:hidden}
+.mini-bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.ghost-btn{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;color:var(--muted);font-size:13px;font-weight:600;transition:.2s}
+.ghost-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.ghost-btn:hover{background:var(--panel);color:var(--text)}
+
+/* ---------- Main ---------- */
+.view{position:relative;z-index:1;padding:42px clamp(20px,4vw,56px) 80px;max-width:1280px;width:100%}
+.view.enter>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.view.enter>*:nth-child(2){animation-delay:.05s}.view.enter>*:nth-child(3){animation-delay:.1s}
+.view.enter>*:nth-child(4){animation-delay:.15s}.view.enter>*:nth-child(5){animation-delay:.2s}
+.view.enter>*:nth-child(6){animation-delay:.25s}.view.enter>*:nth-child(n+7){animation-delay:.3s}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.015em;margin-top:8px}
+h1 em{font-style:italic;color:var(--gold2)}
+h2{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:-.01em}
+h3{font-size:15px;font-weight:700}
+.lead{color:var(--muted);max-width:640px;margin-top:10px;font-size:15.5px}
+.muted{color:var(--muted)}.dim{color:var(--dim)}
+.section{margin-top:34px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.section-head small{color:var(--muted)}
+
+.card{position:relative;border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.018));border:1px solid var(--line);box-shadow:var(--shadow)}
+.pad{padding:24px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+
+/* ---------- Buttons & chips ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border-radius:13px;font-weight:700;font-size:14.5px;transition:transform .15s,box-shadow .2s,background .2s,opacity .2s;white-space:nowrap}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-gold{color:#1d1406;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#c9932f);box-shadow:0 10px 30px -10px rgba(226,179,91,.65),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-gold:hover{box-shadow:0 14px 36px -10px rgba(226,179,91,.85),inset 0 1px 0 rgba(255,255,255,.5);transform:translateY(-1px)}
+.btn-teal{color:#04231e;background:linear-gradient(180deg,#7ee8d6,var(--teal));box-shadow:0 10px 30px -12px rgba(65,205,183,.7)}
+.btn-ghost{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.btn-ghost:hover{background:var(--panel3);border-color:rgba(255,255,255,.16)}
+.btn-done{background:var(--tealbg);color:var(--teal);border:1px solid rgba(65,205,183,.35)}
+.btn-sm{padding:8px 13px;font-size:13px;border-radius:10px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.icon-btn{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);color:var(--muted);transition:.2s;flex:none}
+.icon-btn:hover{color:var(--gold2);border-color:var(--line2)}
+.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn.sm{width:30px;height:30px;border-radius:9px}
+.icon-btn.sm svg{width:15px;height:15px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:30px;font-size:12px;font-weight:700;background:var(--panel2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip.gold{color:var(--gold2);background:var(--goldbg);border-color:rgba(226,179,91,.25)}
+.chip.teal{color:var(--teal);background:var(--tealbg);border-color:rgba(65,205,183,.25)}
+.chip.rose{color:var(--rose);background:var(--rosebg);border-color:rgba(242,113,107,.25)}
+.seg{display:inline-flex;padding:4px;border-radius:13px;background:var(--panel);border:1px solid var(--line);gap:2px;flex-wrap:wrap}
+.seg button{padding:8px 14px;border-radius:9px;font-size:13px;font-weight:700;color:var(--muted);transition:.2s}
+.seg button.on{background:var(--panel3);color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(226,179,91,.25)}
+.seg button:hover:not(.on){color:var(--text)}
+.toggle{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--muted);user-select:none}
+.toggle input{display:none}
+.toggle i{width:38px;height:22px;border-radius:20px;background:rgba(255,255,255,.12);position:relative;transition:.25s}
+.toggle i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.25s}
+.toggle input:checked+i{background:var(--gold)}
+.toggle input:checked+i::after{left:19px;background:#1d1406}
+
+/* ---------- Banners ---------- */
+.banner{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:18px;margin-bottom:16px;border:1px solid var(--line);background:var(--panel)}
+.banner .b-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;font-size:20px}
+.banner p{flex:1;font-size:14.5px}
+.banner p b{display:block;font-size:15.5px}
+.banner.wk{background:linear-gradient(90deg,rgba(65,205,183,.16),rgba(65,205,183,.03));border-color:rgba(65,205,183,.3)}
+.banner.wk .b-ic{background:var(--tealbg)}
+.banner.due{background:linear-gradient(90deg,rgba(242,113,107,.14),rgba(242,113,107,.02));border-color:rgba(242,113,107,.28)}
+.banner.due .b-ic{background:var(--rosebg)}
+.banner.pre{background:linear-gradient(90deg,rgba(226,179,91,.16),rgba(226,179,91,.02));border-color:rgba(226,179,91,.3)}
+.banner.pre .b-ic{background:var(--goldbg)}
+
+/* ---------- Today ---------- */
+.day-nav{display:flex;align-items:center;gap:8px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);overflow:hidden;
+  background:radial-gradient(700px 380px at 20% 0%,rgba(226,179,91,.16),transparent 65%),linear-gradient(160deg,#151b38,#0c1022 70%);border-color:rgba(226,179,91,.2)}
+.hero-main{position:relative;padding:38px 40px 34px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;z-index:1}
+.hero-orn{position:absolute;right:-60px;top:50%;width:420px;height:420px;transform:translateY(-50%);color:rgba(226,179,91,.09);pointer-events:none;z-index:0}
+.hero-orn svg{width:100%;height:100%;animation:spin 120s linear infinite}
+.hero-verb{font-size:clamp(76px,9vw,124px);line-height:1.25;color:var(--gold2);text-shadow:0 0 50px rgba(226,179,91,.35),0 2px 0 rgba(0,0,0,.3);margin:6px 0 0;align-self:stretch;text-align:right}
+.hero-tr{font-family:var(--display);font-style:italic;font-size:19px;color:var(--muted)}
+.hero-fr{font-family:var(--display);font-size:34px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-side{position:relative;z-index:1;padding:30px;display:flex;flex-direction:column;gap:12px;border-left:1px solid var(--line);background:rgba(0,0,0,.14)}
+.ftile{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);transition:.2s;cursor:pointer;text-align:left;width:100%}
+.ftile:hover{border-color:var(--line2);background:var(--panel2)}
+.ftile small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.ftile span{font-size:12.5px;color:var(--muted)}
+.ftile b{font-family:var(--ar);font-size:34px;font-weight:400;line-height:1.4;color:var(--text);direction:rtl}
+.note{display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:var(--goldbg);border:1px solid rgba(226,179,91,.2);font-size:13.5px;color:#e9dcc0}
+.note .ar{font-size:18px}
+.note-ic{color:var(--gold);flex:none;font-weight:800}
+
+.words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.wcard{perspective:1200px;height:230px;cursor:pointer}
+.wcard-in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.wcard.flip .wcard-in{transform:rotateY(180deg)}
+.wface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;gap:4px}
+.wface.back{transform:rotateY(180deg);background:linear-gradient(160deg,rgba(65,205,183,.14),rgba(255,255,255,.02));border-color:rgba(65,205,183,.25)}
+.wface .ar.big{font-size:54px;line-height:1.5;color:var(--text)}
+.wface .pl{font-size:13px;color:var(--muted)}
+.wface .pl .ar{font-size:19px;color:var(--gold2)}
+.wface .fr{font-family:var(--display);font-size:28px;font-weight:600;line-height:1.15}
+.wface .tr{font-family:var(--display);font-style:italic;color:var(--muted);font-size:16px}
+.wface .hint{position:absolute;bottom:12px;font-size:11px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.wcard-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;z-index:3}
+.wnum{font-size:11px;font-weight:800;color:var(--dim);letter-spacing:.12em}
+.lbadge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--teal);letter-spacing:.06em}
+.wfoot{display:flex;justify-content:center;gap:8px;margin-top:10px}
+
+.sentence{padding:28px 32px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(120deg,rgba(154,136,255,.10),rgba(255,255,255,.02) 60%)}
+.sentence .ar{font-size:38px;line-height:1.7;text-align:right}
+.sentence .fr{font-family:var(--display);font-size:19px;font-style:italic;color:var(--muted)}
+.sentence .fr.blur{filter:blur(7px);cursor:pointer;user-select:none}
+
+.journey{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:7px}
+.jd{aspect-ratio:1;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--line);display:grid;place-items:center;font-size:10.5px;font-weight:800;color:var(--dim);transition:.2s;position:relative}
+.jd:hover{transform:translateY(-2px);border-color:var(--line2);color:var(--text)}
+.jd.half{background:linear-gradient(135deg,rgba(226,179,91,.45) 50%,rgba(255,255,255,.05) 50%);color:#fff}
+.jd.full{background:linear-gradient(180deg,var(--gold2),var(--gold3));color:#1d1406;border-color:transparent;box-shadow:0 4px 14px -4px rgba(226,179,91,.6)}
+.jd.late{border-color:rgba(242,113,107,.5);color:var(--rose)}
+.jd.cur{outline:2px solid var(--teal);outline-offset:2px}
+.jd.view{box-shadow:0 0 0 2px var(--text) inset}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.legend i.full{background:var(--gold);border:0}.legend i.half{background:linear-gradient(135deg,var(--gold) 50%,rgba(255,255,255,.08) 50%)}
+.legend i.late{border-color:var(--rose)}.legend i.cur{outline:2px solid var(--teal)}
+
+/* ---------- Tables ---------- */
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.search{position:relative;flex:1;min-width:220px;max-width:380px}
+.search input{width:100%;padding:12px 14px 12px 42px;border-radius:13px;background:var(--panel);border:1px solid var(--line);outline:none;transition:.2s}
+.search input:focus{border-color:var(--line2);background:var(--panel2)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;fill:none;stroke:var(--dim);stroke-width:2}
+.count{margin-left:auto;font-size:13px;color:var(--muted)}
+.tbl-wrap{overflow:auto;border-radius:var(--r);border:1px solid var(--line);background:rgba(10,13,27,.55)}
+table{width:100%;border-collapse:collapse;min-width:820px}
+thead th{position:sticky;top:0;z-index:2;background:#121732;text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:800;padding:14px 16px;border-bottom:1px solid var(--line)}
+tbody tr{border-bottom:1px solid rgba(255,255,255,.045);transition:background .15s;cursor:pointer}
+tbody tr:hover{background:rgba(226,179,91,.06)}
+tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+tbody tr.is-l td.tcol-ar{color:var(--gold2)}
+td{padding:10px 16px;vertical-align:middle;font-size:14px}
+td.tcol-ar{font-family:var(--ar);font-size:27px;direction:rtl;text-align:right;white-space:nowrap;line-height:1.5}
+td.tcol-ar2{font-family:var(--ar);font-size:22px;direction:rtl;text-align:right;white-space:nowrap;color:#d8d2c4}
+td .tr{font-family:var(--display);font-style:italic;color:var(--muted);font-size:13.5px}
+td.fr{font-weight:600}
+.daynum{display:inline-grid;place-items:center;min-width:34px;height:28px;padding:0 8px;border-radius:9px;background:var(--panel2);font-size:12px;font-weight:800;color:var(--muted)}
+.daynum.today{background:var(--tealbg);color:var(--teal)}
+tr.grp td{background:rgba(255,255,255,.025);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800;padding:9px 16px;cursor:default}
+tr.grp:hover{background:none}
+tr.grp:hover td:first-child{box-shadow:none}
+.blurfr{filter:blur(6px);transition:filter .2s;user-select:none}
+.blurfr.show{filter:none}
+.check{width:26px;height:26px;border-radius:8px;border:1.5px solid rgba(255,255,255,.2);display:grid;place-items:center;transition:.2s;flex:none}
+.check svg{width:15px;height:15px;fill:none;stroke:#04231e;stroke-width:3;opacity:0;stroke-linecap:round;stroke-linejoin:round}
+.check.on{background:var(--teal);border-color:var(--teal)}
+.check.on svg{opacity:1}
+.check:hover{border-color:var(--teal)}
+.dots{display:inline-flex;gap:3px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.1)}
+.dots i.on{background:var(--gold)}
+.empty{padding:50px 20px;text-align:center;color:var(--muted)}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px}
+.modal-backdrop{position:absolute;inset:0;background:rgba(4,6,14,.72);backdrop-filter:blur(8px);animation:fade .25s}
+.modal-card{position:relative;width:min(1180px,100%);max-height:calc(100vh - 48px);overflow:auto;border-radius:26px;border:1px solid rgba(226,179,91,.22);
+  background:radial-gradient(800px 300px at 80% 0%,rgba(226,179,91,.12),transparent 65%),linear-gradient(180deg,#131935,#0b0f20);box-shadow:0 40px 120px -20px rgba(0,0,0,.8);animation:pop .35s cubic-bezier(.2,.9,.25,1.1)}
+.modal-card.narrow{width:min(620px,100%)}
+.m-head{display:flex;align-items:center;gap:24px;padding:30px 34px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.m-verb{font-size:72px;line-height:1.3;color:var(--gold2);text-shadow:0 0 40px rgba(226,179,91,.3)}
+.m-info{flex:1;min-width:240px}
+.m-info .fr{font-family:var(--display);font-size:30px;font-weight:600;line-height:1.1}
+.m-info .tr{font-family:var(--display);font-style:italic;color:var(--muted);font-size:16px;margin:4px 0 10px}
+.m-actions{display:flex;gap:8px;align-self:flex-start;flex-wrap:wrap}
+.m-body{padding:24px 34px 34px}
+.conj-grid{display:grid;grid-template-columns:1fr 1fr .82fr;gap:18px}
+.cbox{border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.025);overflow:hidden}
+.cbox-h{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.cbox-h b{font-family:var(--display);font-size:19px;font-weight:600}
+.cbox-h span{font-size:12px;color:var(--muted)}
+.cbox-h .ar{font-size:18px;color:var(--gold)}
+.crow{display:grid;grid-template-columns:96px 1fr 30px;align-items:center;gap:8px;padding:7px 14px 7px 18px;border-bottom:1px solid rgba(255,255,255,.04);transition:background .15s}
+.crow:last-child{border-bottom:0}
+.crow:hover{background:rgba(255,255,255,.035)}
+.crow.sep{border-top:1px solid rgba(226,179,91,.16)}
+.pron{display:flex;flex-direction:column;line-height:1.15}
+.pron .ar{font-size:19px;color:var(--muted);text-align:left;direction:rtl}
+.pron small{font-size:11px;color:var(--dim)}
+.cform{font-family:var(--ar);font-size:27px;direction:rtl;text-align:right;line-height:1.55;cursor:default}
+.cform .af{color:var(--gold)}
+.cform .st{color:var(--text)}
+.hide-forms .cform{filter:blur(9px);cursor:pointer;transition:filter .25s}
+.hide-forms .cform.rev{filter:none}
+.say{opacity:.35;transition:.2s}
+.crow:hover .say{opacity:1}
+.legend-af{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;font-size:12.5px;color:var(--muted)}
+.legend-af .af{color:var(--gold);font-weight:800}
+.close-x{position:absolute;top:16px;right:16px;z-index:5}
+
+/* ---------- Quiz ---------- */
+.quiz{max-width:820px;margin:0 auto}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;font-size:13px;color:var(--muted);font-weight:700}
+.qbar{height:7px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:20px}
+.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold2));border-radius:8px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.qbar.timer i{background:linear-gradient(90deg,var(--rose),var(--gold2));transition:width 1s linear}
+.qcard{padding:34px;text-align:center}
+.qkind{display:inline-flex;gap:8px;align-items:center;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.qprompt{margin:14px 0 6px;font-family:var(--display);font-size:30px;font-weight:600;line-height:1.25}
+.qprompt.ar{font-family:var(--ar);font-size:60px;font-weight:400;line-height:1.5;color:var(--gold2)}
+.qprompt .pr-ar{font-family:var(--ar);font-size:40px;color:var(--gold2);font-weight:400}
+.qsub{color:var(--muted);font-size:14.5px;min-height:20px}
+.qsub .ar{font-size:22px;color:var(--text)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.opt{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-height:72px;padding:12px 18px 12px 44px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-weight:600;font-size:16px;transition:.18s;text-align:center}
+.opt kbd{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid var(--line);display:grid;place-items:center;font:700 11px var(--ui);color:var(--dim)}
+.opt .ar{font-size:30px;line-height:1.4}
+.opt small{color:var(--muted);font-size:12.5px;font-weight:500}
+.opt:hover:not([disabled]){border-color:var(--line2);background:var(--panel2);transform:translateY(-2px)}
+.opt.good{background:var(--tealbg);border-color:var(--teal);color:#c9fff5;animation:good .45s}
+.opt.bad{background:var(--rosebg);border-color:var(--rose);animation:shake .4s}
+.opt[disabled]{cursor:default}
+.qfeed{min-height:28px;margin-top:20px;font-weight:700;font-size:15px}
+.qfeed.ok{color:var(--teal)}.qfeed.ko{color:var(--rose)}
+.qfeed .ar{font-size:24px;color:var(--text);font-weight:400}
+.qnext{margin-top:16px}
+.flash-back{margin-top:22px;padding:22px;border-radius:18px;background:var(--panel);border:1px dashed rgba(226,179,91,.3)}
+.flash-back .ar{font-size:44px;line-height:1.6;color:var(--gold2)}
+.fx-float{position:absolute;right:30px;top:20px;font-weight:800;color:var(--gold2);font-size:22px;animation:floatup 1s forwards;pointer-events:none}
+
+.result{padding:40px;text-align:center;max-width:820px;margin:0 auto}
+.ring{position:relative;width:170px;height:170px;margin:0 auto 18px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .ring-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .ring-txt b{font-family:var(--display);font-size:40px;font-weight:600;line-height:1}
+.ring .ring-txt small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.mist{margin-top:26px;text-align:left;display:flex;flex-direction:column;gap:8px}
+.mist-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:14px}
+.mist-row .ar{font-size:24px;color:var(--gold2)}
+.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+
+/* ---------- Check-up config ---------- */
+.cfg{padding:28px}
+.cfg-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
+.cfg-row:last-of-type{border-bottom:0}
+.cfg-row>label{width:150px;font-weight:700;font-size:14px;color:var(--muted)}
+.tchips{display:flex;flex-wrap:wrap;gap:8px}
+.tchip{padding:9px 15px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:13px;color:var(--muted);transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.tchip.on{color:var(--text);border-color:rgba(226,179,91,.45);background:var(--goldbg)}
+.tchip.on::before{content:"✓";color:var(--gold)}
+.quick{display:flex;flex-direction:column;gap:10px;padding:24px;cursor:pointer;transition:.25s}
+.quick:hover{transform:translateY(-3px);border-color:var(--line2)}
+.quick .qi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--goldbg)}
+.quick b{font-size:17px}
+.quick p{font-size:13.5px;color:var(--muted)}
+.quick .big{font-family:var(--display);font-size:34px;font-weight:600;line-height:1}
+
+/* ---------- Défi / game ---------- */
+.wk-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wk-title{font-family:var(--display);font-size:20px;font-weight:600;min-width:300px;text-align:center}
+.decl-day{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 20px;border-bottom:1px solid var(--line);align-items:center}
+.decl-day:last-child{border-bottom:0}
+.decl-day .dd{font-size:12px;color:var(--muted);font-weight:700;line-height:1.3}
+.decl-day .dd b{display:block;font-size:15px;color:var(--text)}
+.decl-items{display:flex;flex-wrap:wrap;gap:8px}
+.ditem{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 9px;border-radius:13px;border:1px solid var(--line);background:var(--panel);transition:.18s;cursor:pointer}
+.ditem .check{width:22px;height:22px;border-radius:7px}
+.ditem .ar{font-size:23px;line-height:1.3}
+.ditem small{color:var(--muted);font-size:12px}
+.ditem.on{border-color:rgba(65,205,183,.45);background:var(--tealbg)}
+.ditem.verb .ar{color:var(--gold2)}
+.ditem:hover{border-color:rgba(255,255,255,.2)}
+details.more{margin-top:16px}
+details.more summary{cursor:pointer;color:var(--gold2);font-weight:700;font-size:14px;list-style:none;display:inline-flex;align-items:center;gap:8px}
+details.more summary::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--goldbg)}
+details.more[open] summary::before{content:"–"}
+.decl-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between;padding:20px 22px;border-top:1px solid var(--line);background:rgba(0,0,0,.15);border-radius:0 0 var(--r) var(--r)}
+
+.route{position:relative;display:flex;justify-content:space-between;align-items:flex-start;padding:24px 34px 18px;margin-bottom:20px}
+.route::before{content:"";position:absolute;left:60px;right:60px;top:47px;height:2px;background:repeating-linear-gradient(90deg,rgba(226,179,91,.35) 0 8px,transparent 8px 16px)}
+.oasis{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;width:110px;text-align:center}
+.oasis .o-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#141a33;border:2px solid var(--line);font-size:20px;transition:.4s}
+.oasis small{font-size:11.5px;font-weight:700;color:var(--dim);line-height:1.25}
+.oasis.done .o-ic{background:linear-gradient(180deg,var(--gold2),var(--gold3));border-color:transparent;color:#1d1406}
+.oasis.cur .o-ic{border-color:var(--teal);box-shadow:0 0 0 6px rgba(65,205,183,.15),0 0 30px rgba(65,205,183,.4);animation:pulse 1.8s infinite}
+.oasis.cur small,.oasis.done small{color:var(--text)}
+.gbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.score{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:30px;font-weight:600}
+.score small{font-family:var(--ui);font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.score b.bump{animation:bump .4s}
+.combo{font-weight:800;color:var(--teal);font-size:14px}
+.stage-intro{padding:46px 36px;text-align:center;max-width:720px;margin:0 auto}
+.stage-intro .si-ic{font-size:44px;margin-bottom:8px}
+.stage-intro h2{font-size:32px}
+.stage-intro p{color:var(--muted);margin:10px auto 24px;max-width:520px}
+
+.mem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:860px;margin:0 auto}
+.mem{height:128px;perspective:900px}
+.mem-in{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.mem.flip .mem-in{transform:rotateY(180deg)}
+.mem-f,.mem-b{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:10px;border:1px solid var(--line)}
+.mem-f{background:linear-gradient(160deg,#1b2246,#10152c);color:rgba(226,179,91,.5);font-size:30px}
+.mem-f svg{width:46px;height:46px}
+.mem:hover .mem-f{border-color:var(--line2)}
+.mem-b{transform:rotateY(180deg);background:linear-gradient(160deg,#3b3220,#1a1f3d);border-color:rgba(226,179,91,.35)!important;font-weight:700;font-size:16px;text-align:center;line-height:1.25}
+.mem-b.ar{font-size:32px;font-weight:400;line-height:1.4}
+.mem.done .mem-b{background:linear-gradient(160deg,#145247,#12263a);border-color:var(--teal)!important}
+.mem.done{animation:good .5s}
+
+.forge{padding:30px;max-width:860px;margin:0 auto;text-align:center}
+.forge-target{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;font-size:16px}
+.forge-target .pr-ar{font-family:var(--ar);font-size:36px;color:var(--gold2)}
+.forge-target .vb{font-family:var(--ar);font-size:28px}
+.forge-prev{margin:22px auto 8px;min-height:120px;display:grid;place-items:center;font-family:var(--ar);font-size:74px;line-height:1.5;direction:rtl;border-radius:22px;background:rgba(0,0,0,.2);border:1px dashed rgba(226,179,91,.25);max-width:560px}
+.forge-prev .af{color:var(--gold)}
+.forge-prev .ph{color:var(--dim);font-style:normal}
+.forge-prev.ok{border-color:var(--teal);background:var(--tealbg)}
+.forge-prev.ko{border-color:var(--rose);background:var(--rosebg);animation:shake .4s}
+.forge-lbl{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:800;margin:18px 0 10px}
+.pieces{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;direction:rtl}
+.piece{min-width:70px;padding:6px 16px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);font-family:var(--ar);font-size:32px;line-height:1.4;transition:.15s}
+.piece:hover{border-color:var(--line2);transform:translateY(-2px)}
+.piece.on{background:var(--goldbg);border-color:var(--gold);color:var(--gold2);box-shadow:0 0 0 3px rgba(226,179,91,.15)}
+
+.scribe{padding:30px;max-width:900px;margin:0 auto;text-align:center}
+.scribe .fr{font-family:var(--display);font-size:24px;font-weight:600}
+.slot{min-height:96px;margin:22px 0 16px;padding:14px;border-radius:20px;border:1.5px dashed rgba(226,179,91,.3);background:rgba(0,0,0,.2);display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;align-content:center;direction:rtl}
+.slot.ok{border-color:var(--teal);background:var(--tealbg)}
+.slot.ko{border-color:var(--rose);animation:shake .4s}
+.bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:rtl;min-height:70px}
+.tile{padding:6px 16px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.12);font-family:var(--ar);font-size:28px;line-height:1.5;transition:.15s;box-shadow:0 6px 16px -8px rgba(0,0,0,.6)}
+.tile:hover{transform:translateY(-2px);border-color:var(--line2)}
+.tile.used{opacity:.18;pointer-events:none}
+.slot .tile{background:var(--goldbg);border-color:rgba(226,179,91,.35)}
+.answer-ar{font-family:var(--ar);font-size:30px;color:var(--teal);margin-top:10px;direction:rtl}
+
+.stars{display:flex;justify-content:center;gap:10px;margin:8px 0 14px}
+.stars svg{width:54px;height:54px;fill:rgba(255,255,255,.08);transition:.4s}
+.stars svg.on{fill:var(--gold2);filter:drop-shadow(0 0 14px rgba(226,179,91,.6));animation:pop .6s both}
+.stars svg.on:nth-child(2){animation-delay:.2s}.stars svg.on:nth-child(3){animation-delay:.4s}
+
+/* ---------- Stats ---------- */
+.kpi{padding:22px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.kpi small{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.kpi b{font-family:var(--display);font-size:40px;font-weight:600;line-height:1.05;letter-spacing:-.02em}
+.kpi b span{font-size:18px;color:var(--dim);font-weight:500}
+.kpi .kbar{height:5px;border-radius:5px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:6px}
+.kpi .kbar i{display:block;height:100%;border-radius:5px;background:var(--gold)}
+.kpi .kic{position:absolute;right:18px;top:18px;font-size:22px;opacity:.85}
+.chart{padding:24px}
+.bars{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:150px;margin-top:16px}
+.bars .b{flex:1;max-width:44px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.bars .b i{width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--gold2),var(--gold3));min-height:2px;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.bars .b.zero i{background:rgba(255,255,255,.06)}
+.bars .b small{font-size:10px;color:var(--dim)}
+.hbar{display:grid;grid-template-columns:130px 1fr 54px;gap:12px;align-items:center;margin-top:12px;font-size:13.5px}
+.hbar .t{height:10px;border-radius:10px;background:rgba(255,255,255,.06);overflow:hidden}
+.hbar .t i{display:block;height:100%;border-radius:10px}
+.hbar b{text-align:right;font-weight:800}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:16px}
+.pcell{padding:12px 10px;border-radius:14px;border:1px solid var(--line);text-align:center}
+.pcell .ar{font-size:22px;display:block;line-height:1.3}
+.pcell small{display:block;color:var(--muted);font-size:11px}
+.pcell b{display:block;font-size:15px;margin-top:4px}
+.leit{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:16px}
+.leit .lc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.leit .lc i{width:100%;border-radius:10px 10px 4px 4px;min-height:3px}
+.leit .lc b{font-size:13px}
+.leit .lc small{font-size:10.5px;color:var(--dim);text-align:center;line-height:1.2}
+.wlist{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.witem{display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);cursor:pointer}
+.witem .ar{font-size:24px;color:var(--gold2);min-width:90px;text-align:right}
+.witem .grow{flex:1}
+.witem b.pct{font-weight:800}
+.heat{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:16px}
+
+/* ---------- Settings / toasts ---------- */
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.set-row:last-child{border-bottom:0}
+.set-row p{font-size:13px;color:var(--muted)}
+.set-row input[type=date]{padding:10px 12px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);color-scheme:dark}
+#toasts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none}
+.toast{padding:12px 20px;border-radius:14px;background:#1a2042;border:1px solid var(--line2);box-shadow:var(--shadow);font-weight:600;font-size:14px;animation:toast 3s forwards}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+
+/* ---------- Animations ---------- */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(65,205,183,0),0 0 30px rgba(65,205,183,.25)}}
+@keyframes good{40%{transform:scale(1.04)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes bump{40%{transform:scale(1.25);color:var(--gold2)}}
+@keyframes floatup{to{opacity:0;transform:translateY(-40px)}}
+@keyframes toast{0%{opacity:0;transform:translateY(12px)}10%,85%{opacity:1;transform:none}100%{opacity:0}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .conj-grid{grid-template-columns:1fr 1fr}
+  .g5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{grid-template-columns:1fr}
+  .hero-side{border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:860px){
+  body{grid-template-columns:1fr}
+  .side{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:6px;gap:0;border-right:0;border-top:1px solid var(--line);z-index:30}
+  .brand,.side-foot{display:none}
+  .nav{flex-direction:row;width:100%;justify-content:space-around}
+  .nav a{flex-direction:column;gap:3px;padding:8px 6px;font-size:10px;text-align:center}
+  .nav a span{max-width:70px;line-height:1.1}
+  .nav a.active::before{display:none}
+  .nav-badge{position:absolute;top:2px;right:6px;min-width:17px;height:17px;font-size:10px;padding:0 4px}
+  .nav-dot{position:absolute;top:6px;right:14px}
+  .view{padding:26px 16px 110px}
+  .words,.g3,.g2{grid-template-columns:1fr}
+  .conj-grid{grid-template-columns:1fr}
+  .opts{grid-template-columns:1fr}
+  .mem-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .journey{grid-template-columns:repeat(10,minmax(0,1fr))}
+  .route{padding:16px 4px}.oasis{width:62px}.oasis small{font-size:10px}
+  .route::before{left:30px;right:30px}
+  .hero-main{padding:28px 22px}
+  .decl-day{grid-template-columns:1fr}
+}
+
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23e2b35b'%3E%3Crect x='14' y='14' width='36' height='36' rx='3'/%3E%3Crect x='14' y='14' width='36' height='36' rx='3' transform='rotate(45 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='9' fill='%230a0d1a'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<aside class="side">
+  <a class="brand" href="#today">
+    <span class="brand-star" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="14" y="14" width="36" height="36" rx="2"/><rect x="14" y="14" width="36" height="36" rx="2" transform="rotate(45 32 32)"/></g><circle cx="32" cy="32" r="6" fill="currentColor"/></svg>
+    </span>
+    <span class="brand-txt">
+      <span class="brand-ar">سَبِيل</span>
+      <span class="brand-fr">Sabīl · 50 jours d'arabe</span>
+    </span>
+  </a>
+
+  <nav class="nav">
+    <a href="#today" data-v="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Aujourd'hui</span></a>
+    <a href="#verbs" data-v="verbs"><svg viewBox="0 0 24 24"><path d="M20 4c-6 0-11 4-13 11l-3 5"/><path d="M7 15c3 0 6-1 8-4"/><path d="M20 4c0 6-3 10-8 11"/></svg><span>Les 50 verbes</span></a>
+    <a href="#vocab" data-v="vocab"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/></svg><span>Vocabulaire</span></a>
+    <a href="#checkup" data-v="checkup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Check-up</span><b class="nav-badge" id="dueBadge"></b></a>
+    <a href="#defi" data-v="defi"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>Défi du week-end</span><b class="nav-dot" id="wkDot"></b></a>
+    <a href="#stats" data-v="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Statistiques</span></a>
+  </nav>
+
+  <div class="side-foot">
+    <div class="mini-prog">
+      <div class="mini-row"><span id="miniDay">Jour —</span><span id="miniPct">0 %</span></div>
+      <div class="mini-bar"><i id="miniBar"></i></div>
+      <div class="mini-row small"><span id="miniV">0 verbe</span><span id="miniW">0 mot</span></div>
+    </div>
+    <button class="ghost-btn" data-act="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Réglages &amp; sauvegarde</button>
+  </div>
+</aside>
+
+<main id="view" class="view"></main>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+/* ==========================================================
+   Sabīl — Données du programme (50 jours)
+   1 verbe + 3 mots + 1 phrase par jour
+   s = spécification de conjugaison (voir app.js)
+   ========================================================== */
+
+const VERBS = [
+  {ar:"كَتَبَ",pr:"يَكْتُبُ",ms:"كِتَابَة",tr:"kataba · yaktubu",fr:"écrire",f:"I",c:"sain",vv:"a/u",rt:"ك ت ب",s:{pa:"كَتَب",r:"كْتُب",im:"اُكْتُب"},n:"Construction : كَتَبَ إِلَى… (écrire à quelqu'un)."},
+  {ar:"قَرَأَ",pr:"يَقْرَأُ",ms:"قِرَاءَة",tr:"qaraʾa · yaqraʾu",fr:"lire",f:"I",c:"hamza finale",vv:"a/a",rt:"ق ر أ",s:{pa:"قَرَأ",r:"قْرَأ",im:"اِقْرَأ"},n:"La hamza finale change de support selon la voyelle qui suit : قَرَؤُوا · تَقْرَئِينَ · قَرَآ."},
+  {ar:"ذَهَبَ",pr:"يَذْهَبُ",ms:"ذَهَاب",tr:"dhahaba · yadhhabu",fr:"aller, partir",f:"I",c:"sain",vv:"a/a",rt:"ذ ه ب",s:{pa:"ذَهَب",r:"ذْهَب",im:"اِذْهَب"},n:"Se construit avec إِلَى : ذَهَبَ إِلَى السُّوقِ (il est allé au marché)."},
+  {ar:"أَكَلَ",pr:"يَأْكُلُ",ms:"أَكْل",tr:"akala · yaʾkulu",fr:"manger",f:"I",c:"hamza initiale",vv:"a/u",rt:"أ ك ل",s:{pa:"أَكَل",r:"أْكُل",im:"كُل"},n:"Impératif irrégulier très court : كُلْ ! — « je mange » s'écrit آكُلُ (أَ + أْ → آ)."},
+  {ar:"شَرِبَ",pr:"يَشْرَبُ",ms:"شُرْب",tr:"shariba · yashrabu",fr:"boire",f:"I",c:"sain",vv:"i/a",rt:"ش ر ب",s:{pa:"شَرِب",r:"شْرَب",im:"اِشْرَب"},n:"Voyelles i/a : -i- à l'accompli (شَرِبَ), -a- à l'inaccompli (يَشْرَبُ)."},
+  {ar:"قَالَ",pr:"يَقُولُ",ms:"قَوْل",tr:"qāla · yaqūlu",fr:"dire",f:"I",c:"concave (و)",vv:"",rt:"ق و ل",s:{pa:["قَال","قُل"],r:["قُول","قُل"],im:["قُول","قُل"]},n:"Verbe concave : la voyelle longue tombe devant une terminaison consonantique : قُلْتُ · يَقُلْنَ · قُلْ !"},
+  {ar:"جَلَسَ",pr:"يَجْلِسُ",ms:"جُلُوس",tr:"jalasa · yajlisu",fr:"s'asseoir",f:"I",c:"sain",vv:"a/i",rt:"ج ل س",s:{pa:"جَلَس",r:"جْلِس",im:"اِجْلِس"},n:"جَلَسَ عَلَى… : s'asseoir sur…"},
+  {ar:"دَخَلَ",pr:"يَدْخُلُ",ms:"دُخُول",tr:"dakhala · yadkhulu",fr:"entrer",f:"I",c:"sain",vv:"a/u",rt:"د خ ل",s:{pa:"دَخَل",r:"دْخُل",im:"اُدْخُل"},n:"Transitif direct : دَخَلَ الغُرْفَةَ (il est entré dans la pièce)."},
+  {ar:"خَرَجَ",pr:"يَخْرُجُ",ms:"خُرُوج",tr:"kharaja · yakhruju",fr:"sortir",f:"I",c:"sain",vv:"a/u",rt:"خ ر ج",s:{pa:"خَرَج",r:"خْرُج",im:"اُخْرُج"},n:"خَرَجَ مِنْ… : sortir de…"},
+  {ar:"عَرَفَ",pr:"يَعْرِفُ",ms:"مَعْرِفَة",tr:"ʿarafa · yaʿrifu",fr:"savoir, connaître",f:"I",c:"sain",vv:"a/i",rt:"ع ر ف",s:{pa:"عَرَف",r:"عْرِف",im:"اِعْرِف"},n:"« Savoir que… » : عَرَفْتُ أَنَّ…"},
+  {ar:"فَهِمَ",pr:"يَفْهَمُ",ms:"فَهْم",tr:"fahima · yafhamu",fr:"comprendre",f:"I",c:"sain",vv:"i/a",rt:"ف ه م",s:{pa:"فَهِم",r:"فْهَم",im:"اِفْهَم"},n:"Question utile : هَلْ فَهِمْتَ ؟ (as-tu compris ?)"},
+  {ar:"سَمِعَ",pr:"يَسْمَعُ",ms:"سَمْع",tr:"samiʿa · yasmaʿu",fr:"entendre, écouter",f:"I",c:"sain",vv:"i/a",rt:"س م ع",s:{pa:"سَمِع",r:"سْمَع",im:"اِسْمَع"},n:"سَمِعَ عَنْ… : entendre parler de…"},
+  {ar:"فَتَحَ",pr:"يَفْتَحُ",ms:"فَتْح",tr:"fataḥa · yaftaḥu",fr:"ouvrir",f:"I",c:"sain",vv:"a/a",rt:"ف ت ح",s:{pa:"فَتَح",r:"فْتَح",im:"اِفْتَح"},n:"Voyelles a/a : fréquent quand la 2ᵉ ou 3ᵉ radicale est gutturale (ح, ع, ه…)."},
+  {ar:"عَمِلَ",pr:"يَعْمَلُ",ms:"عَمَل",tr:"ʿamila · yaʿmalu",fr:"travailler, faire",f:"I",c:"sain",vv:"i/a",rt:"ع م ل",s:{pa:"عَمِل",r:"عْمَل",im:"اِعْمَل"},n:"عَمِلَ فِي… : travailler dans… · le maṣdar عَمَل veut aussi dire « le travail »."},
+  {ar:"كَانَ",pr:"يَكُونُ",ms:"كَوْن",tr:"kāna · yakūnu",fr:"être",f:"I",c:"concave (و)",vv:"",rt:"ك و ن",s:{pa:["كَان","كُن"],r:["كُون","كُن"],im:["كُون","كُن"]},n:"L'attribut se met à l'accusatif : كَانَ الجَوُّ جَمِيلًا. Au présent, on utilise la phrase nominale (sans verbe)."},
+  {ar:"زَارَ",pr:"يَزُورُ",ms:"زِيَارَة",tr:"zāra · yazūru",fr:"rendre visite, visiter",f:"I",c:"concave (و)",vv:"",rt:"ز و ر",s:{pa:["زَار","زُر"],r:["زُور","زُر"],im:["زُور","زُر"]},n:"Transitif direct : زُرْتُ جَدَّتِي (j'ai rendu visite à ma grand-mère)."},
+  {ar:"نَامَ",pr:"يَنَامُ",ms:"نَوْم",tr:"nāma · yanāmu",fr:"dormir",f:"I",c:"concave (و)",vv:"",rt:"ن و م",s:{pa:["نَام","نِم"],r:["نَام","نَم"],im:["نَام","نَم"]},n:"Concave particulier : نِمْتُ (j'ai dormi) avec -i-, mais يَنَامُ et نَمْ ! avec -a-."},
+  {ar:"أَخَذَ",pr:"يَأْخُذُ",ms:"أَخْذ",tr:"akhadha · yaʾkhudhu",fr:"prendre",f:"I",c:"hamza initiale",vv:"a/u",rt:"أ خ ذ",s:{pa:"أَخَذ",r:"أْخُذ",im:"خُذ"},n:"Impératif irrégulier : خُذْ ! — « je prends » : آخُذُ."},
+  {ar:"جَاءَ",pr:"يَجِيءُ",ms:"مَجِيء",tr:"jāʾa · yajīʾu",fr:"venir",f:"I",c:"concave + hamza",vv:"",rt:"ج ي ء",s:{full:{
+    past:["جِئْتُ","جِئْنَا","جِئْتَ","جِئْتِ","جِئْتُمَا","جِئْتُمْ","جِئْتُنَّ","جَاءَ","جَاءَتْ","جَاءَا","جَاءَتَا","جَاؤُوا","جِئْنَ"],
+    pres:["أَجِيءُ","نَجِيءُ","تَجِيءُ","تَجِيئِينَ","تَجِيئَانِ","تَجِيئُونَ","تَجِئْنَ","يَجِيءُ","تَجِيءُ","يَجِيئَانِ","تَجِيئَانِ","يَجِيئُونَ","يَجِئْنَ"],
+    imp:["جِئْ","جِيئِي","جِيئَا","جِيئُوا","جِئْنَ"]}},n:"Très irrégulier. À l'impératif, on dit presque toujours تَعَالَ ! (viens !)."},
+  {ar:"رَأَى",pr:"يَرَى",ms:"رُؤْيَة",tr:"raʾā · yarā",fr:"voir",f:"I",c:"hamza + défectueux",vv:"",rt:"ر أ ي",s:{pa:"رَأ",r:"ر",im:"ر",dp:"ay",dr:"a"},n:"La hamza disparaît à l'inaccompli : يَرَى. L'impératif رَ ! est rare : on préfère اُنْظُرْ ! (regarde !)."},
+  {ar:"وَجَدَ",pr:"يَجِدُ",ms:"وُجُود",tr:"wajada · yajidu",fr:"trouver",f:"I",c:"assimilé (و)",vv:"a/i",rt:"و ج د",s:{pa:"وَجَد",r:"جِد",im:"جِد"},n:"Verbe assimilé : le و initial tombe à l'inaccompli (يَجِدُ) et à l'impératif (جِدْ)."},
+  {ar:"وَصَلَ",pr:"يَصِلُ",ms:"وُصُول",tr:"waṣala · yaṣilu",fr:"arriver",f:"I",c:"assimilé (و)",vv:"a/i",rt:"و ص ل",s:{pa:"وَصَل",r:"صِل",im:"صِل"},n:"وَصَلَ إِلَى… : arriver à…"},
+  {ar:"مَشَى",pr:"يَمْشِي",ms:"مَشْي",tr:"mashā · yamshī",fr:"marcher",f:"I",c:"défectueux (ي)",vv:"a/i",rt:"م ش ي",s:{pa:"مَش",r:"مْش",im:"اِمْش",dp:"ay",dr:"i"},n:"Défectueux : la dernière radicale se transforme : مَشَى · مَشَيْتُ · مَشَوْا · يَمْشُونَ · اِمْشِ !"},
+  {ar:"نَسِيَ",pr:"يَنْسَى",ms:"نِسْيَان",tr:"nasiya · yansā",fr:"oublier",f:"I",c:"défectueux (ي)",vv:"i/a",rt:"ن س ي",s:{pa:"نَس",r:"نْس",im:"اِنْس",dp:"iy",dr:"a"},n:"Défectueux de type i/a : نَسِيتُ · نَسُوا · يَنْسَى · يَنْسَوْنَ."},
+  {ar:"أَرَادَ",pr:"يُرِيدُ",ms:"إِرَادَة",tr:"arāda · yurīdu",fr:"vouloir",f:"IV",c:"concave",vv:"",rt:"ر و د",s:{pa:["أَرَاد","أَرَد"],r:["رِيد","رِد"],im:["أَرِيد","أَرِد"],u:1},n:"Souvent suivi de أَنْ + subjonctif : أُرِيدُ أَنْ أَنَامَ (je veux dormir). Forme IV : préfixe en u (يُـ)."},
+  {ar:"سَافَرَ",pr:"يُسَافِرُ",ms:"سَفَر",tr:"sāfara · yusāfiru",fr:"voyager",f:"III",c:"sain",vv:"",rt:"س ف ر",s:{pa:"سَافَر",r:"سَافِر",im:"سَافِر",u:1},n:"Forme III (ā après la 1ʳᵉ radicale) : préfixe de l'inaccompli en u (يُسَافِرُ)."},
+  {ar:"عَلَّمَ",pr:"يُعَلِّمُ",ms:"تَعْلِيم",tr:"ʿallama · yuʿallimu",fr:"enseigner",f:"II",c:"sain",vv:"",rt:"ع ل م",s:{pa:"عَلَّم",r:"عَلِّم",im:"عَلِّم",u:1},n:"Forme II (2ᵉ radicale redoublée), préfixe en u. Double complément : عَلَّمَهُ العَرَبِيَّةَ (il lui a enseigné l'arabe)."},
+  {ar:"تَعَلَّمَ",pr:"يَتَعَلَّمُ",ms:"تَعَلُّم",tr:"taʿallama · yataʿallamu",fr:"apprendre",f:"V",c:"sain",vv:"",rt:"ع ل م",s:{pa:"تَعَلَّم",r:"تَعَلَّم",im:"تَعَلَّم"},n:"Forme V = réfléchi de la forme II : عَلَّمَ (enseigner) → تَعَلَّمَ (apprendre, s'instruire)."},
+  {ar:"تَكَلَّمَ",pr:"يَتَكَلَّمُ",ms:"تَكَلُّم",tr:"takallama · yatakallamu",fr:"parler",f:"V",c:"sain",vv:"",rt:"ك ل م",s:{pa:"تَكَلَّم",r:"تَكَلَّم",im:"تَكَلَّم"},n:"تَكَلَّمَ مَعَ… (parler avec…) · تَكَلَّمَ عَنْ… (parler de…)."},
+  {ar:"سَاعَدَ",pr:"يُسَاعِدُ",ms:"مُسَاعَدَة",tr:"sāʿada · yusāʿidu",fr:"aider",f:"III",c:"sain",vv:"",rt:"س ع د",s:{pa:"سَاعَد",r:"سَاعِد",im:"سَاعِد",u:1},n:"سَاعَدَهُ فِي… : l'aider à / dans…"},
+  {ar:"أَحَبَّ",pr:"يُحِبُّ",ms:"حُبّ",tr:"aḥabba · yuḥibbu",fr:"aimer",f:"IV",c:"sourd (géminé)",vv:"",rt:"ح ب ب",s:{pa:["أَحَبّ","أَحْبَب"],r:["حِبّ","حْبِب"],im:["أَحِبّ","أَحْبِب"],imSg:"أَحِبَّ",u:1},n:"Verbe sourd : la consonne double se « dédouble » devant une terminaison consonantique : أَحَبَّ → أَحْبَبْتُ."},
+  {ar:"اِشْتَرَى",pr:"يَشْتَرِي",ms:"شِرَاء",tr:"ishtarā · yashtarī",fr:"acheter",f:"VIII",c:"défectueux",vv:"",rt:"ش ر ي",s:{pa:"اِشْتَر",r:"شْتَر",im:"اِشْتَر",dp:"ay",dr:"i"},n:"Forme VIII (ت infixé) d'une racine défectueuse. اِشْتَرَى مِنْ… : acheter chez / à…"},
+  {ar:"بَاعَ",pr:"يَبِيعُ",ms:"بَيْع",tr:"bāʿa · yabīʿu",fr:"vendre",f:"I",c:"concave (ي)",vv:"",rt:"ب ي ع",s:{pa:["بَاع","بِع"],r:["بِيع","بِع"],im:["بِيع","بِع"]},n:"Concave en ي : بِعْتُ (j'ai vendu), يَبِيعُ, بِعْ ! (vends !)."},
+  {ar:"أَعْطَى",pr:"يُعْطِي",ms:"إِعْطَاء",tr:"aʿṭā · yuʿṭī",fr:"donner",f:"IV",c:"défectueux",vv:"",rt:"ع ط و",s:{pa:"أَعْط",r:"عْط",im:"أَعْط",dp:"ay",dr:"i",u:1},n:"Double complément direct : أَعْطَاهُ كِتَابًا (il lui a donné un livre)."},
+  {ar:"رَجَعَ",pr:"يَرْجِعُ",ms:"رُجُوع",tr:"rajaʿa · yarjiʿu",fr:"revenir, rentrer",f:"I",c:"sain",vv:"a/i",rt:"ر ج ع",s:{pa:"رَجَع",r:"رْجِع",im:"اِرْجِع"},n:"رَجَعَ إِلَى… (revenir à…) · رَجَعَ مِنْ… (revenir de…)."},
+  {ar:"اِنْتَظَرَ",pr:"يَنْتَظِرُ",ms:"اِنْتِظَار",tr:"intaẓara · yantaẓiru",fr:"attendre",f:"VIII",c:"sain",vv:"",rt:"ن ظ ر",s:{pa:"اِنْتَظَر",r:"نْتَظِر",im:"اِنْتَظِر"},n:"Forme VIII : un ت s'insère après la 1ʳᵉ radicale (ن-ت-ظ-ر). Transitif direct : اِنْتَظَرْتُكَ (je t'ai attendu)."},
+  {ar:"اِسْتَعْمَلَ",pr:"يَسْتَعْمِلُ",ms:"اِسْتِعْمَال",tr:"istaʿmala · yastaʿmilu",fr:"utiliser",f:"X",c:"sain",vv:"",rt:"ع م ل",s:{pa:"اِسْتَعْمَل",r:"سْتَعْمِل",im:"اِسْتَعْمِل"},n:"Forme X (اِسْتَـ) : même racine que عَمِلَ (travailler) → « mettre en œuvre, utiliser »."},
+  {ar:"لَعِبَ",pr:"يَلْعَبُ",ms:"لَعِب",tr:"laʿiba · yalʿabu",fr:"jouer",f:"I",c:"sain",vv:"i/a",rt:"ل ع ب",s:{pa:"لَعِب",r:"لْعَب",im:"اِلْعَب"},n:"لَعِبَ بِـ… (jouer avec…) · لَعِبَ كُرَةَ القَدَمِ (jouer au football)."},
+  {ar:"سَأَلَ",pr:"يَسْأَلُ",ms:"سُؤَال",tr:"saʾala · yasʾalu",fr:"demander, interroger",f:"I",c:"hamza médiane",vv:"a/a",rt:"س أ ل",s:{pa:"سَأَل",r:"سْأَل",im:"اِسْأَل"},n:"سَأَلَهُ عَنْ… (lui demander à propos de…). Le maṣdar سُؤَال = « question »."},
+  {ar:"طَبَخَ",pr:"يَطْبُخُ",ms:"طَبْخ",tr:"ṭabakha · yaṭbukhu",fr:"cuisiner",f:"I",c:"sain",vv:"a/u",rt:"ط ب خ",s:{pa:"طَبَخ",r:"طْبُخ",im:"اُطْبُخ"},n:"Même racine que مَطْبَخ (la cuisine, la pièce)."},
+  {ar:"فَعَلَ",pr:"يَفْعَلُ",ms:"فِعْل",tr:"faʿala · yafʿalu",fr:"faire",f:"I",c:"sain",vv:"a/a",rt:"ف ع ل",s:{pa:"فَعَل",r:"فْعَل",im:"اِفْعَل"},n:"Question incontournable : مَاذَا تَفْعَلُ ؟ (que fais-tu ?). فِعْل = « verbe » en grammaire."},
+  {ar:"لَبِسَ",pr:"يَلْبَسُ",ms:"لُبْس",tr:"labisa · yalbasu",fr:"s'habiller, porter (un vêtement)",f:"I",c:"sain",vv:"i/a",rt:"ل ب س",s:{pa:"لَبِس",r:"لْبَس",im:"اِلْبَس"},n:"Même racine que مَلَابِس (vêtements)."},
+  {ar:"ظَنَّ",pr:"يَظُنُّ",ms:"ظَنّ",tr:"ẓanna · yaẓunnu",fr:"penser, croire",f:"I",c:"sourd (géminé)",vv:"a/u",rt:"ظ ن ن",s:{pa:["ظَنّ","ظَنَن"],r:["ظُنّ","ظْنُن"],im:["ظُنّ","اُظْنُن"],imSg:"ظُنَّ"},n:"Sourd : ظَنَّ mais ظَنَنْتُ. Souvent suivi de أَنَّ : ظَنَنْتُ أَنَّ… (j'ai cru que…)."},
+  {ar:"سَكَنَ",pr:"يَسْكُنُ",ms:"سَكَن",tr:"sakana · yaskunu",fr:"habiter",f:"I",c:"sain",vv:"a/u",rt:"س ك ن",s:{pa:"سَكَن",r:"سْكُن",im:"اُسْكُن"},n:"سَكَنَ فِي… : habiter à / dans… · أَيْنَ تَسْكُنُ ؟ (où habites-tu ?)"},
+  {ar:"وَقَفَ",pr:"يَقِفُ",ms:"وُقُوف",tr:"waqafa · yaqifu",fr:"s'arrêter, se tenir debout",f:"I",c:"assimilé (و)",vv:"a/i",rt:"و ق ف",s:{pa:"وَقَف",r:"قِف",im:"قِف"},n:"Assimilé comme وَجَدَ : يَقِفُ, et l'impératif قِفْ ! (stop !)."},
+  {ar:"بَدَأَ",pr:"يَبْدَأُ",ms:"بَدْء",tr:"badaʾa · yabdaʾu",fr:"commencer",f:"I",c:"hamza finale",vv:"a/a",rt:"ب د أ",s:{pa:"بَدَأ",r:"بْدَأ",im:"اِبْدَأ"},n:"Se conjugue comme قَرَأَ. بَدَأَ بِـ… : commencer par…"},
+  {ar:"دَعَا",pr:"يَدْعُو",ms:"دَعْوَة",tr:"daʿā · yadʿū",fr:"inviter, appeler",f:"I",c:"défectueux (و)",vv:"a/u",rt:"د ع و",s:{pa:"دَع",r:"دْع",im:"اُدْع",dp:"aw",dr:"u"},n:"Défectueux en و : دَعَوْتُ · يَدْعُو · اُدْعُ ! — دَعَاهُ إِلَى… (l'inviter à…)."},
+  {ar:"اِسْتَطَاعَ",pr:"يَسْتَطِيعُ",ms:"اِسْتِطَاعَة",tr:"istaṭāʿa · yastaṭīʿu",fr:"pouvoir",f:"X",c:"concave",vv:"",rt:"ط و ع",s:{pa:["اِسْتَطَاع","اِسْتَطَع"],r:["سْتَطِيع","سْتَطِع"],im:["اِسْتَطِيع","اِسْتَطِع"]},n:"Suivi de أَنْ + subjonctif : أَسْتَطِيعُ أَنْ أَقْرَأَ (je peux lire)."},
+  {ar:"شَاهَدَ",pr:"يُشَاهِدُ",ms:"مُشَاهَدَة",tr:"shāhada · yushāhidu",fr:"regarder (un film, un match)",f:"III",c:"sain",vv:"",rt:"ش ه د",s:{pa:"شَاهَد",r:"شَاهِد",im:"شَاهِد",u:1},n:"Forme III, préfixe en u : يُشَاهِدُ التِّلْفَازَ (il regarde la télé)."},
+  {ar:"نَجَحَ",pr:"يَنْجَحُ",ms:"نَجَاح",tr:"najaḥa · yanjaḥu",fr:"réussir",f:"I",c:"sain",vv:"a/a",rt:"ن ج ح",s:{pa:"نَجَح",r:"نْجَح",im:"اِنْجَح"},n:"نَجَحَ فِي… : réussir à / dans… · نَجَحَ فِي الِامْتِحَانِ (il a réussi l'examen)."}
+];
+
+/* Pour chaque jour : w = 3 mots [arabe, translittération, français, pluriel], s = [phrase, traduction] */
+const DAYS = [
+  {w:[["كِتَاب","kitāb","livre","كُتُب"],["قَلَم","qalam","stylo, crayon","أَقْلَام"],["رِسَالَة","risāla","lettre, message","رَسَائِل"]],s:["أَكْتُبُ رِسَالَةً بِالْقَلَمِ.","J'écris une lettre au stylo."]},
+  {w:[["جَرِيدَة","jarīda","journal","جَرَائِد"],["صَفْحَة","ṣafḥa","page","صَفَحَات"],["كَلِمَة","kalima","mot","كَلِمَات"]],s:["قَرَأْتُ صَفْحَةً مِنَ الْجَرِيدَةِ.","J'ai lu une page du journal."]},
+  {w:[["بَيْت","bayt","maison","بُيُوت"],["مَدْرَسَة","madrasa","école","مَدَارِس"],["سُوق","sūq","marché, souk","أَسْوَاق"]],s:["ذَهَبْنَا إِلَى السُّوقِ أَمْسِ.","Nous sommes allés au marché hier."]},
+  {w:[["خُبْز","khubz","pain",""],["تُفَّاحَة","tuffāḥa","pomme","تُفَّاحَات"],["طَعَام","ṭaʿām","nourriture, repas","أَطْعِمَة"]],s:["أَكَلَ الْوَلَدُ تُفَّاحَةً وَخُبْزًا.","Le garçon a mangé une pomme et du pain."]},
+  {w:[["مَاء","māʾ","eau","مِيَاه"],["قَهْوَة","qahwa","café",""],["حَلِيب","ḥalīb","lait",""]],s:["أَشْرَبُ الْقَهْوَةَ بِالْحَلِيبِ.","Je bois le café au lait."]},
+  {w:[["صَدِيق","ṣadīq","ami","أَصْدِقَاء"],["كَلَام","kalām","paroles, propos",""],["سُؤَال","suʾāl","question","أَسْئِلَة"]],s:["مَاذَا قَالَ صَدِيقُكَ؟","Qu'a dit ton ami ?"]},
+  {w:[["كُرْسِيّ","kursiyy","chaise","كَرَاسِيّ"],["طَاوِلَة","ṭāwila","table","طَاوِلَات"],["غُرْفَة","ghurfa","chambre, pièce","غُرَف"]],s:["جَلَسَتِ الْبِنْتُ عَلَى الْكُرْسِيِّ.","La fille s'est assise sur la chaise."]},
+  {w:[["بَاب","bāb","porte","أَبْوَاب"],["نَافِذَة","nāfidha","fenêtre","نَوَافِذ"],["مَطْبَخ","maṭbakh","cuisine (pièce)","مَطَابِخ"]],s:["دَخَلُوا الْمَطْبَخَ مِنَ الْبَابِ.","Ils sont entrés dans la cuisine par la porte."]},
+  {w:[["مَدِينَة","madīna","ville","مُدُن"],["شَارِع","shāriʿ","rue","شَوَارِع"],["سَيَّارَة","sayyāra","voiture","سَيَّارَات"]],s:["خَرَجْنَا مِنَ الْمَدِينَةِ بِالسَّيَّارَةِ.","Nous sommes sortis de la ville en voiture."]},
+  {w:[["اِسْم","ism","nom, prénom","أَسْمَاء"],["رَجُل","rajul","homme","رِجَال"],["اِمْرَأَة","imraʾa","femme","نِسَاء"]],s:["هَلْ تَعْرِفُ اسْمَ هَذَا الرَّجُلِ؟","Connais-tu le nom de cet homme ?"]},
+  {w:[["دَرْس","dars","leçon","دُرُوس"],["لُغَة","lugha","langue","لُغَات"],["مَعْنَى","maʿnā","sens, signification","مَعَانٍ"]],s:["فَهِمْنَا الدَّرْسَ جَيِّدًا.","Nous avons bien compris la leçon."]},
+  {w:[["صَوْت","ṣawt","voix, son","أَصْوَات"],["أُغْنِيَة","ughniya","chanson","أَغَانٍ"],["خَبَر","khabar","nouvelle, information","أَخْبَار"]],s:["سَمِعْتُ خَبَرًا جَمِيلًا.","J'ai entendu une belle nouvelle."]},
+  {w:[["مِفْتَاح","miftāḥ","clé","مَفَاتِيح"],["صُنْدُوق","ṣundūq","boîte, caisse","صَنَادِيق"],["حَقِيبَة","ḥaqība","sac, valise","حَقَائِب"]],s:["فَتَحَ الرَّجُلُ الصُّنْدُوقَ بِالْمِفْتَاحِ.","L'homme a ouvert la boîte avec la clé."]},
+  {w:[["شَرِكَة","sharika","entreprise, société","شَرِكَات"],["مَكْتَب","maktab","bureau","مَكَاتِب"],["يَوْم","yawm","jour","أَيَّام"]],s:["يَعْمَلُ أَخِي فِي شَرِكَةٍ كَبِيرَةٍ.","Mon frère travaille dans une grande entreprise."]},
+  {w:[["أَمْس","ams","hier",""],["سَعِيد","saʿīd","heureux","سُعَدَاء"],["مَرِيض","marīḍ","malade","مَرْضَى"]],s:["كُنْتُ مَرِيضًا أَمْسِ.","J'étais malade hier."]},
+  {w:[["عَائِلَة","ʿāʾila","famille","عَائِلَات"],["جَدّ","jadd","grand-père","أَجْدَاد"],["جَدَّة","jadda","grand-mère","جَدَّات"]],s:["نَزُورُ جَدَّتِي كُلَّ أُسْبُوعٍ.","Nous rendons visite à ma grand-mère chaque semaine."]},
+  {w:[["سَرِير","sarīr","lit","أَسِرَّة"],["لَيْلَة","layla","nuit","لَيَالٍ"],["طِفْل","ṭifl","enfant","أَطْفَال"]],s:["نَامَ الطِّفْلُ فِي سَرِيرِهِ.","L'enfant a dormi dans son lit."]},
+  {w:[["هَدِيَّة","hadiyya","cadeau","هَدَايَا"],["وَرَقَة","waraqa","feuille, papier","أَوْرَاق"],["كُوب","kūb","verre, tasse","أَكْوَاب"]],s:["أَخَذْتُ هَدِيَّةً مِنْ صَدِيقِي.","J'ai reçu un cadeau de mon ami."]},
+  {w:[["ضَيْف","ḍayf","invité","ضُيُوف"],["قِطَار","qiṭār","train","قِطَارَات"],["مَطَار","maṭār","aéroport","مَطَارَات"]],s:["جَاءَ الضَّيْفُ بِالْقِطَارِ.","L'invité est venu en train."]},
+  {w:[["بَحْر","baḥr","mer","بِحَار"],["سَمَاء","samāʾ","ciel","سَمَاوَات"],["نَجْم","najm","étoile","نُجُوم"]],s:["رَأَيْنَا النُّجُومَ فِي السَّمَاءِ.","Nous avons vu les étoiles dans le ciel."]},
+  {w:[["هَاتِف","hātif","téléphone","هَوَاتِف"],["مَكَان","makān","endroit, lieu","أَمَاكِن"],["شَيْء","shayʾ","chose","أَشْيَاء"]],s:["وَجَدْتُ هَاتِفِي تَحْتَ الطَّاوِلَةِ.","J'ai trouvé mon téléphone sous la table."]},
+  {w:[["مَحَطَّة","maḥaṭṭa","gare, station","مَحَطَّات"],["فُنْدُق","funduq","hôtel","فَنَادِق"],["صَبَاح","ṣabāḥ","matin",""]],s:["وَصَلْنَا إِلَى الْفُنْدُقِ صَبَاحًا.","Nous sommes arrivés à l'hôtel le matin."]},
+  {w:[["طَرِيق","ṭarīq","chemin, route","طُرُق"],["حَدِيقَة","ḥadīqa","jardin, parc","حَدَائِق"],["سَاعَة","sāʿa","heure, montre","سَاعَات"]],s:["مَشَيْنَا فِي الْحَدِيقَةِ سَاعَةً.","Nous avons marché une heure dans le parc."]},
+  {w:[["نَظَّارَة","naẓẓāra","lunettes","نَظَّارَات"],["مَوْعِد","mawʿid","rendez-vous","مَوَاعِيد"],["وَاجِب","wājib","devoir","وَاجِبَات"]],s:["نَسِيَتْ نَظَّارَتَهَا فِي الْبَيْتِ.","Elle a oublié ses lunettes à la maison."]},
+  {w:[["تَذْكِرَة","tadhkira","billet, ticket","تَذَاكِر"],["مَال","māl","argent","أَمْوَال"],["ثَمَن","thaman","prix","أَثْمَان"]],s:["أُرِيدُ تَذْكِرَةً لِلْقِطَارِ.","Je veux un billet pour le train."]},
+  {w:[["طَائِرَة","ṭāʾira","avion","طَائِرَات"],["عُطْلَة","ʿuṭla","vacances, congé","عُطَل"],["بَلَد","balad","pays","بِلَاد"]],s:["سَافَرْنَا بِالطَّائِرَةِ فِي الْعُطْلَةِ.","Nous avons voyagé en avion pendant les vacances."]},
+  {w:[["مُعَلِّم","muʿallim","enseignant, professeur","مُعَلِّمُون"],["طَالِب","ṭālib","étudiant","طُلَّاب"],["صَفّ","ṣaff","classe","صُفُوف"]],s:["يُعَلِّمُ الْمُعَلِّمُ الطُّلَّابَ الْعَرَبِيَّةَ.","Le professeur enseigne l'arabe aux étudiants."]},
+  {w:[["جَامِعَة","jāmiʿa","université","جَامِعَات"],["عِلْم","ʿilm","science, savoir","عُلُوم"],["مَكْتَبَة","maktaba","bibliothèque, librairie","مَكْتَبَات"]],s:["أَتَعَلَّمُ الْعَرَبِيَّةَ فِي الْجَامِعَةِ.","J'apprends l'arabe à l'université."]},
+  {w:[["أَخ","akh","frère","إِخْوَة"],["أُخْت","ukht","sœur","أَخَوَات"],["بِنْت","bint","fille","بَنَات"]],s:["تَكَلَّمْتُ مَعَ أُخْتِي بِالْهَاتِفِ.","J'ai parlé avec ma sœur au téléphone."]},
+  {w:[["أُمّ","umm","mère","أُمَّهَات"],["أَب","ab","père","آبَاء"],["جَار","jār","voisin","جِيرَان"]],s:["سَاعَدْتُ أُمِّي فِي الْمَطْبَخِ.","J'ai aidé ma mère à la cuisine."]},
+  {w:[["وَرْدَة","warda","rose, fleur","وُرُود"],["قَلْب","qalb","cœur","قُلُوب"],["لَوْن","lawn","couleur","أَلْوَان"]],s:["أُحِبُّ الْوُرُودَ الْحَمْرَاءَ.","J'aime les roses rouges."]},
+  {w:[["قَمِيص","qamīṣ","chemise","قُمْصَان"],["حِذَاء","ḥidhāʾ","chaussure","أَحْذِيَة"],["مَلَابِس","malābis","vêtements (pluriel)",""]],s:["اِشْتَرَيْتُ قَمِيصًا جَدِيدًا.","J'ai acheté une nouvelle chemise."]},
+  {w:[["تَاجِر","tājir","commerçant","تُجَّار"],["دُكَّان","dukkān","boutique","دَكَاكِين"],["سَمَك","samak","poisson","أَسْمَاك"]],s:["يَبِيعُ التَّاجِرُ السَّمَكَ فِي الدُّكَّانِ.","Le commerçant vend du poisson dans la boutique."]},
+  {w:[["جَائِزَة","jāʾiza","prix, récompense","جَوَائِز"],["دَفْتَر","daftar","cahier","دَفَاتِر"],["حَلْوَى","ḥalwā","dessert, sucreries","حَلَوِيَّات"]],s:["أَعْطَى الْمُعَلِّمُ الطَّالِبَ جَائِزَةً.","Le professeur a donné un prix à l'étudiant."]},
+  {w:[["رِحْلَة","riḥla","voyage, excursion","رِحْلَات"],["مَسَاء","masāʾ","soir",""],["شَهْر","shahr","mois","شُهُور"]],s:["رَجَعْنَا مِنَ الرِّحْلَةِ مَسَاءً.","Nous sommes revenus de l'excursion le soir."]},
+  {w:[["حَافِلَة","ḥāfila","bus","حَافِلَات"],["وَقْت","waqt","temps (durée)","أَوْقَات"],["دَقِيقَة","daqīqa","minute","دَقَائِق"]],s:["اِنْتَظَرْنَا الْحَافِلَةَ وَقْتًا طَوِيلًا.","Nous avons attendu le bus longtemps."]},
+  {w:[["حَاسُوب","ḥāsūb","ordinateur","حَوَاسِيب"],["آلَة","āla","machine, appareil","آلَات"],["يَد","yad","main","أَيْدٍ"]],s:["أَسْتَعْمِلُ الْحَاسُوبَ فِي عَمَلِي.","J'utilise l'ordinateur dans mon travail."]},
+  {w:[["كُرَة","kura","ballon, balle","كُرَات"],["مَلْعَب","malʿab","stade, terrain","مَلَاعِب"],["فَرِيق","farīq","équipe","فِرَق"]],s:["يَلْعَبُ الْأَطْفَالُ بِالْكُرَةِ فِي الْمَلْعَبِ.","Les enfants jouent au ballon sur le terrain."]},
+  {w:[["طَبِيب","ṭabīb","médecin","أَطِبَّاء"],["جَوَاب","jawāb","réponse","أَجْوِبَة"],["مُسْتَشْفَى","mustashfā","hôpital","مُسْتَشْفَيَات"]],s:["سَأَلْتُ الطَّبِيبَ سُؤَالًا.","J'ai posé une question au médecin."]},
+  {w:[["أَرُزّ","aruzz","riz",""],["دَجَاج","dajāj","poulet",""],["لَحْم","laḥm","viande","لُحُوم"]],s:["طَبَخَتْ جَدَّتِي الْأَرُزَّ بِالدَّجَاجِ.","Ma grand-mère a cuisiné du riz au poulet."]},
+  {w:[["أُسْبُوع","usbūʿ","semaine","أَسَابِيع"],["نِهَايَة","nihāya","fin","نِهَايَات"],["رِيَاضَة","riyāḍa","sport",""]],s:["مَاذَا فَعَلْتَ فِي نِهَايَةِ الْأُسْبُوعِ؟","Qu'as-tu fait ce week-end ?"]},
+  {w:[["مِعْطَف","miʿṭaf","manteau","مَعَاطِف"],["شِتَاء","shitāʾ","hiver",""],["بَرْد","bard","froid",""]],s:["نَلْبَسُ الْمَعَاطِفَ فِي الشِّتَاءِ.","Nous portons des manteaux en hiver."]},
+  {w:[["فِكْرَة","fikra","idée","أَفْكَار"],["صَحِيح","ṣaḥīḥ","correct, vrai",""],["خَطَأ","khaṭaʾ","erreur, faute","أَخْطَاء"]],s:["ظَنَنْتُ أَنَّ الْجَوَابَ صَحِيحٌ.","J'ai cru que la réponse était correcte."]},
+  {w:[["شَقَّة","shaqqa","appartement","شُقَق"],["طَابِق","ṭābiq","étage","طَوَابِق"],["حَيّ","ḥayy","quartier","أَحْيَاء"]],s:["أَسْكُنُ فِي شَقَّةٍ صَغِيرَةٍ.","J'habite dans un petit appartement."]},
+  {w:[["إِشَارَة","ishāra","feu (de circulation), signe","إِشَارَات"],["شَجَرَة","shajara","arbre","أَشْجَار"],["أَمَامَ","amāma","devant (préposition)",""]],s:["وَقَفَتِ السَّيَّارَةُ أَمَامَ الْإِشَارَةِ.","La voiture s'est arrêtée devant le feu."]},
+  {w:[["اِمْتِحَان","imtiḥān","examen","اِمْتِحَانَات"],["سَنَة","sana","année","سَنَوَات"],["أَوَّل","awwal","premier",""]],s:["بَدَأَ الِامْتِحَانُ صَبَاحًا.","L'examen a commencé le matin."]},
+  {w:[["عَشَاء","ʿashāʾ","dîner",""],["حَفْلَة","ḥafla","fête, soirée","حَفَلَات"],["عُرْس","ʿurs","mariage (fête)","أَعْرَاس"]],s:["دَعَوْنَا أَصْدِقَاءَنَا إِلَى الْعَشَاءِ.","Nous avons invité nos amis au dîner."]},
+  {w:[["سَهْل","sahl","facile",""],["صَعْب","ṣaʿb","difficile",""],["قَوِيّ","qawiyy","fort","أَقْوِيَاء"]],s:["لَا أَسْتَطِيعُ أَنْ أَنَامَ.","Je n'arrive pas à dormir."]},
+  {w:[["مُبَارَاة","mubārāh","match","مُبَارَيَات"],["تِلْفَاز","tilfāz","télévision",""],["فِيلْم","fīlm","film","أَفْلَام"]],s:["شَاهَدْنَا الْمُبَارَاةَ فِي التِّلْفَازِ.","Nous avons regardé le match à la télévision."]},
+  {w:[["جُهْد","juhd","effort","جُهُود"],["حُلْم","ḥulm","rêve","أَحْلَام"],["مُسْتَقْبَل","mustaqbal","avenir",""]],s:["نَجَحَ الطَّالِبُ بِفَضْلِ جُهْدِهِ.","L'étudiant a réussi grâce à son effort."]}
+];
+
+</script>
+<script>
+'use strict';
+/* ==========================================================
+   Sabīl — application (vanilla JS, aucune dépendance)
+   Données sauvegardées dans le navigateur (localStorage).
+   ========================================================== */
+
+/* ---------- Utilitaires ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const uniq = a => [...new Set(a)];
+const DIAC = /[ً-ْٰـ]/g;
+const strip = s => String(s).replace(DIAC, '');
+const fold = s => strip(s).replace(/[أإآ]/g, 'ا').normalize('NFD').replace(/[̀-ͯٓ-ٕ]/g, '').replace(/[ʿʾ'’]/g, '').toLowerCase();
+const plural = (n, w, p) => `${n} ${n > 1 ? (p || w + 's') : w}`;
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+
+/* ---------- Dates (locales, format AAAA-MM-JJ) ---------- */
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const todayISO = () => iso(new Date());
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+const diffDays = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const WD = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+const fmt = s => { const d = parse(s); return `${WD[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+const mondayOf = s => { const d = parse(s); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return iso(d); };
+
+/* ---------- Icônes ---------- */
+const IC = {
+  spk: '<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+  left: '<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',
+  right: '<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>',
+  x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  book: '<svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg>',
+  eye: '<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  play: '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',
+  search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  orn: '<svg viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="1.1"><rect x="45" y="45" width="110" height="110"/><rect x="45" y="45" width="110" height="110" transform="rotate(45 100 100)"/><rect x="62" y="62" width="76" height="76" transform="rotate(22.5 100 100)"/><rect x="62" y="62" width="76" height="76" transform="rotate(67.5 100 100)"/><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="96"/></g></svg>',
+  mem: '<svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="16" y="16" width="32" height="32"/><rect x="16" y="16" width="32" height="32" transform="rotate(45 32 32)"/></g><circle cx="32" cy="32" r="5" fill="currentColor"/></svg>',
+  star: on => `<svg viewBox="0 0 24 24" class="${on ? 'on' : ''}"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>`,
+};
+
+/* ==========================================================
+   État & sauvegarde
+   ========================================================== */
+const KEY = 'sabil-arabe-v1';
+function freshState() {
+  return {
+    start: todayISO(), learned: {}, srs: {}, log: {}, sessions: [],
+    tense: { past: { n: 0, ok: 0 }, pres: { n: 0, ok: 0 }, imp: { n: 0, ok: 0 } },
+    pers: Array.from({ length: 13 }, () => ({ n: 0, ok: 0 })),
+    weeks: {}, sound: true, hideFr: false, created: todayISO(),
+  };
+}
+let S = (() => {
+  try { const r = JSON.parse(localStorage.getItem(KEY)); if (r && r.start) return Object.assign(freshState(), r); } catch (e) { }
+  const s = freshState(); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { } return s;
+})();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } updateSide(); }
+
+/* ==========================================================
+   Moteur de conjugaison
+   ========================================================== */
+const FAT = 'َ', DAM = 'ُ', KAS = 'ِ', SUK = 'ْ';
+const PERS = [
+  { ar: 'أَنَا', fr: 'je', tr: 'anā' },
+  { ar: 'نَحْنُ', fr: 'nous', tr: 'naḥnu' },
+  { ar: 'أَنْتَ', fr: 'tu (m.)', tr: 'anta' },
+  { ar: 'أَنْتِ', fr: 'tu (f.)', tr: 'anti' },
+  { ar: 'أَنْتُمَا', fr: 'vous deux', tr: 'antumā' },
+  { ar: 'أَنْتُمْ', fr: 'vous (m.)', tr: 'antum' },
+  { ar: 'أَنْتُنَّ', fr: 'vous (f.)', tr: 'antunna' },
+  { ar: 'هُوَ', fr: 'il', tr: 'huwa' },
+  { ar: 'هِيَ', fr: 'elle', tr: 'hiya' },
+  { ar: 'هُمَا', fr: 'eux deux (m.)', tr: 'humā' },
+  { ar: 'هُمَا', fr: 'elles deux (f.)', tr: 'humā' },
+  { ar: 'هُمْ', fr: 'ils', tr: 'hum' },
+  { ar: 'هُنَّ', fr: 'elles', tr: 'hunna' },
+];
+const IMP_P = [2, 3, 4, 5, 6];
+const TN = { past: 'Accompli', pres: 'Inaccompli', imp: 'Impératif' };
+const TNS = { past: 'le passé · al-māḍī', pres: 'le présent · al-muḍāriʿ', imp: "l'ordre · al-amr" };
+const TN_AR = { past: 'الْمَاضِي', pres: 'الْمُضَارِع', imp: 'الْأَمْر' };
+
+/* terminaisons (ordre des personnes = PERS) */
+const PAST_SUF = ['ْتُ', 'ْنَا', 'ْتَ', 'ْتِ', 'ْتُمَا', 'ْتُمْ', 'ْتُنَّ', 'َ', 'َتْ', 'َا', 'َتَا', 'ُوا', 'ْنَ'];
+const PRES_PFX = ['أ', 'ن', 'ت', 'ت', 'ت', 'ت', 'ت', 'ي', 'ت', 'ي', 'ت', 'ي', 'ي'];
+const PRES_SUF = ['ُ', 'ُ', 'ُ', 'ِينَ', 'َانِ', 'ُونَ', 'ْنَ', 'ُ', 'ُ', 'َانِ', 'َانِ', 'ُونَ', 'ْنَ'];
+const IMP_SUF = ['ْ', 'ِي', 'َا', 'ُوا', 'ْنَ'];
+/* verbes défectueux */
+const DEF_PAST = {
+  ay: ['َيْتُ', 'َيْنَا', 'َيْتَ', 'َيْتِ', 'َيْتُمَا', 'َيْتُمْ', 'َيْتُنَّ', 'َى', 'َتْ', 'َيَا', 'َتَا', 'َوْا', 'َيْنَ'],
+  iy: ['ِيتُ', 'ِينَا', 'ِيتَ', 'ِيتِ', 'ِيتُمَا', 'ِيتُمْ', 'ِيتُنَّ', 'ِيَ', 'ِيَتْ', 'ِيَا', 'ِيَتَا', 'ُوا', 'ِينَ'],
+  aw: ['َوْتُ', 'َوْنَا', 'َوْتَ', 'َوْتِ', 'َوْتُمَا', 'َوْتُمْ', 'َوْتُنَّ', 'َا', 'َتْ', 'َوَا', 'َتَا', 'َوْا', 'َوْنَ'],
+};
+const DEF_PRES = {
+  i: ['ِي', 'ِي', 'ِي', 'ِينَ', 'ِيَانِ', 'ُونَ', 'ِينَ', 'ِي', 'ِي', 'ِيَانِ', 'ِيَانِ', 'ُونَ', 'ِينَ'],
+  a: ['َى', 'َى', 'َى', 'َيْنَ', 'َيَانِ', 'َوْنَ', 'َيْنَ', 'َى', 'َى', 'َيَانِ', 'َيَانِ', 'َوْنَ', 'َيْنَ'],
+  u: ['ُو', 'ُو', 'ُو', 'ِينَ', 'ُوَانِ', 'ُونَ', 'ُونَ', 'ُو', 'ُو', 'ُوَانِ', 'ُوَانِ', 'ُونَ', 'ُونَ'],
+};
+const DEF_IMP = { i: ['ِ', 'ِي', 'ِيَا', 'ُوا', 'ِينَ'], a: ['َ', 'َيْ', 'َيَا', 'َوْا', 'َيْنَ'], u: ['ُ', 'ِي', 'ُوَا', 'ُوا', 'ُونَ'] };
+
+/* assemble préfixe + radical + terminaison (avec règles orthographiques de la hamza) */
+function mk(pre, stem, suf) {
+  if (stem.endsWith('أ')) {
+    if (suf.startsWith(DAM + 'و')) stem = stem.slice(0, -1) + 'ؤ';
+    else if (suf.startsWith(KAS + 'ي')) stem = stem.slice(0, -1) + 'ئ';
+    else if (suf.startsWith(FAT + 'ا')) { stem = stem.slice(0, -1) + 'آ'; suf = suf.slice(2); }
+  }
+  if (pre === 'أ' + FAT && stem.startsWith('أ' + SUK)) { pre = 'آ'; stem = stem.slice(2); }
+  // ن final du radical + terminaison en نـ → assimilation (shadda) : كُنَّا, سَكَنَّ, يَظْنُنَّ
+  if (stem.endsWith('ن') && suf.startsWith(SUK + 'ن')) { stem += 'ّ'; suf = suf.slice(2); }
+  return { pre, stem, suf, t: pre + stem + suf };
+}
+const two = x => Array.isArray(x) ? x : [x, x];
+function suffixSets(v) {
+  const s = v.s;
+  if (s.dp) return { past: DEF_PAST[s.dp], pres: DEF_PRES[s.dr], imp: DEF_IMP[s.dr] };
+  return { past: PAST_SUF, pres: PRES_SUF, imp: IMP_SUF };
+}
+function buildForm(v, t, pre, suf) {
+  const s = v.s, src = t === 'past' ? s.pa : t === 'pres' ? s.r : s.im;
+  if (s.dp) return mk(pre, src, suf);
+  if (t === 'imp' && suf === SUK && s.imSg) return { pre: '', stem: s.imSg, suf: '', t: s.imSg };
+  const [L, Sh] = two(src);
+  return mk(pre, suf[0] === SUK ? Sh : L, suf);
+}
+const previewStem = (v, t) => two(t === 'past' ? v.s.pa : t === 'pres' ? v.s.r : v.s.im)[0];
+const CJ = {};
+function conj(v) {
+  if (CJ[v.id]) return CJ[v.id];
+  const s = v.s;
+  if (s.full) {
+    const P = t => ({ pre: '', stem: t, suf: '', t });
+    return CJ[v.id] = { past: s.full.past.map(P), pres: s.full.pres.map(P), imp: s.full.imp.map(P), full: true };
+  }
+  const pv = s.u ? DAM : FAT, sets = suffixSets(v);
+  return CJ[v.id] = {
+    past: sets.past.map(x => buildForm(v, 'past', '', x)),
+    pres: sets.pres.map((x, i) => buildForm(v, 'pres', PRES_PFX[i] + pv, x)),
+    imp: sets.imp.map(x => buildForm(v, 'imp', '', x)),
+  };
+}
+/* affichage : préfixes et terminaisons en or */
+function formHTML(p) {
+  if (!p.pre && !p.suf) return `<span class="st">${p.t}</span>`;
+  const m = p.suf.match(/^[ً-ْ]+/), lead = m ? m[0] : '', rest = p.suf.slice(lead.length);
+  return `${p.pre ? `<span class="af">${p.pre}</span>` : ''}<span class="st">${p.stem}${lead}</span>${rest ? `<span class="af">${rest}</span>` : ''}`;
+}
+
+/* ==========================================================
+   Éléments du programme
+   ========================================================== */
+VERBS.forEach((v, i) => { v.id = i + 1; });
+const N = VERBS.length;
+const vKey = id => 'v:' + id, wKey = (d, i) => `w:${d}:${i}`;
+const ALL_V = VERBS.map(v => vKey(v.id));
+const ALL_W = DAYS.flatMap((d, di) => d.w.map((_, i) => wKey(di + 1, i)));
+const IT = {};
+function item(k) {
+  if (IT[k]) return IT[k];
+  const p = k.split(':'); let o;
+  if (p[0] === 'v') { const v = VERBS[+p[1] - 1]; o = { type: 'v', key: k, v, day: v.id, ar: v.ar, fr: v.fr, tr: v.tr }; }
+  else { const d = +p[1], i = +p[2], w = DAYS[d - 1].w[i]; o = { type: 'w', key: k, day: d, idx: i, ar: w[0], tr: w[1], fr: w[2], pl: w[3] || '' }; }
+  return IT[k] = o;
+}
+const dayKeys = d => [vKey(d), wKey(d, 0), wKey(d, 1), wKey(d, 2)];
+const isL = k => !!S.learned[k];
+const curDay = () => diffDays(S.start, todayISO()) + 1;
+const clampDay = n => Math.min(N, Math.max(1, n));
+const dateOfDay = n => addDays(S.start, n - 1);
+const logAct = (n = 1) => { const t = todayISO(); S.log[t] = (S.log[t] || 0) + n; };
+function setL(k, on) {
+  if (on) {
+    if (!S.learned[k]) { S.learned[k] = todayISO(); if (!S.srs[k]) S.srs[k] = { b: 0, d: todayISO(), n: 0, ok: 0 }; logAct(1); }
+  } else delete S.learned[k];
+}
+/* répétition espacée (système de Leitner) */
+const INTERVALS = [0, 1, 2, 4, 7, 15];
+const BOX_LBL = ['à revoir', '1 jour', '2 jours', '4 jours', '1 semaine', 'maîtrisé'];
+function record(k, ok, meta) {
+  const r = S.srs[k] || (S.srs[k] = { b: 0, d: todayISO(), n: 0, ok: 0 });
+  r.n++; if (ok) { r.ok++; r.b = Math.min(5, r.b + 1); } else r.b = 0;
+  r.d = addDays(todayISO(), INTERVALS[r.b]);
+  if (meta) {
+    if (meta.t) { S.tense[meta.t].n++; if (ok) S.tense[meta.t].ok++; }
+    if (meta.p != null) { S.pers[meta.p].n++; if (ok) S.pers[meta.p].ok++; }
+  }
+  logAct(1);
+}
+const dueKeys = () => Object.keys(S.learned).filter(k => (S.srs[k] ? S.srs[k].d : '0') <= todayISO());
+const dots = k => { const b = S.srs[k] ? S.srs[k].b : 0; return `<span class="dots" title="Maîtrise : ${BOX_LBL[b]}">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= b ? 'on' : ''}"></i>`).join('')}</span>`; };
+function streak() { let n = 0, d = todayISO(); if (!S.log[d]) d = addDays(d, -1); while (S.log[d]) { n++; d = addDays(d, -1); } return n; }
+const verbChips = v => `<span class="chip gold">Forme ${v.f}</span><span class="chip">${v.c}</span>${v.vv ? `<span class="chip">voyelles ${v.vv}</span>` : ''}`;
+const dayState = d => { const ks = dayKeys(d), n = ks.filter(isL).length; return n === 4 ? 'full' : n ? 'half' : ''; };
+
+/* ==========================================================
+   Sons, voix, toasts, confettis
+   ========================================================== */
+let AC = null;
+function sfx(kind) {
+  if (!S.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const t = AC.currentTime, notes = kind === 'win' ? [523, 659, 784, 1047] : kind ? [660, 990] : [220, 160];
+    notes.forEach((f, i) => {
+      const o = AC.createOscillator(), g = AC.createGain(), s = t + i * .09;
+      o.type = kind ? 'sine' : 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(.1, s + .02); g.gain.exponentialRampToValueAtTime(.0001, s + .3);
+      o.connect(g).connect(AC.destination); o.start(s); o.stop(s + .32);
+    });
+  } catch (e) { }
+}
+let VOICE = null;
+function loadVoice() { if (!('speechSynthesis' in window)) return; VOICE = speechSynthesis.getVoices().find(v => /^ar/i.test(v.lang)) || null; }
+if ('speechSynthesis' in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+function speak(t) {
+  if (!('speechSynthesis' in window)) return toast("La synthèse vocale n'est pas disponible dans ce navigateur.");
+  if (!VOICE) loadVoice();
+  if (!VOICE) return toast('Aucune voix arabe trouvée : ouvre la page dans Microsoft Edge, ou ajoute la langue arabe dans Windows.');
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.voice = VOICE; u.lang = VOICE.lang; u.rate = .78; speechSynthesis.speak(u);
+}
+function toast(msg) { const d = document.createElement('div'); d.className = 'toast'; d.innerHTML = msg; $('#toasts').appendChild(d); setTimeout(() => d.remove(), 3100); }
+function confetti() {
+  const c = $('#confetti'), x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+  const cols = ['#f7d993', '#e2b35b', '#41cdb7', '#9a88ff', '#f2716b', '#ffffff'];
+  const P = Array.from({ length: 170 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * 260, y: innerHeight * .38, vx: (Math.random() - .5) * 15, vy: -Math.random() * 15 - 4, s: Math.random() * 7 + 4, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: pick(cols) }));
+  let f = 0;
+  (function loop() {
+    x.clearRect(0, 0, c.width, c.height);
+    P.forEach(p => { p.vy += .33; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); });
+    if (++f < 190) requestAnimationFrame(loop); else x.clearRect(0, 0, c.width, c.height);
+  })();
+}
+
+/* ==========================================================
+   Barre latérale
+   ========================================================== */
+function updateSide() {
+  const cd = curDay(), lv = ALL_V.filter(isL).length, lw = ALL_W.filter(isL).length;
+  const p = pct(lv + lw, ALL_V.length + ALL_W.length);
+  $('#miniDay').textContent = cd < 1 ? `Départ : ${fmt(S.start)}` : cd > N ? 'Programme terminé' : `Jour ${cd} / ${N}`;
+  $('#miniPct').textContent = p + ' %';
+  $('#miniBar').style.width = p + '%';
+  $('#miniV').textContent = plural(lv, 'verbe');
+  $('#miniW').textContent = plural(lw, 'mot');
+  const due = dueKeys().length; $('#dueBadge').textContent = due ? due : '';
+  const we = [0, 6].includes(new Date().getDay()), wk = S.weeks[mondayOf(todayISO())];
+  $('#wkDot').classList.toggle('on', we && !(wk && wk.plays));
+}
+
+/* ==========================================================
+   Routeur
+   ========================================================== */
+let KEYH = null, TIMERS = [], PENDING = null;
+const VIEWS = { today: renderToday, verbs: renderVerbs, vocab: renderVocab, checkup: renderCheckup, defi: renderDefi, stats: renderStats };
+const curView = () => { const h = (location.hash || '#today').slice(1); return VIEWS[h] ? h : 'today'; };
+function render(anim = true) {
+  TIMERS.forEach(clearInterval); TIMERS = []; KEYH = null; G = null;
+  const v = curView(), el = $('#view');
+  $$('.nav a').forEach(a => a.classList.toggle('active', a.dataset.v === v));
+  el.classList.remove('enter'); el.innerHTML = '';
+  VIEWS[v](el);
+  if (anim) { void el.offsetWidth; el.classList.add('enter'); window.scrollTo(0, 0); }
+  updateSide();
+}
+function refresh() { const y = scrollY; render(false); window.scrollTo(0, y); }
+function go(h) { if (curView() === h && location.hash === '#' + h) render(); else location.hash = h; }
+window.addEventListener('hashchange', () => render());
+
+/* ==========================================================
+   Vue : Aujourd'hui
+   ========================================================== */
+let VDAY = null;
+const banner = (cls, ic, title, txt, act) => `<div class="banner ${cls}"><div class="b-ic">${ic}</div><p><b>${title}</b>${txt}</p>${act || ''}</div>`;
+function renderToday(el) {
+  const cd = curDay(), today = todayISO();
+  const d = VDAY || clampDay(cd), v = VERBS[d - 1], D = DAYS[d - 1], C = conj(v), vk = vKey(v.id), date = dateOfDay(d);
+  const due = dueKeys().length, we = [0, 6].includes(new Date().getDay());
+  let ban = '';
+  if (cd < 1) ban += banner('pre', '🌙', cd === 0 ? 'Le voyage commence demain' : `Le voyage commence le ${fmt(S.start)}`, `Voici en avant-première ton premier jour. Tu peux déjà l'explorer, ou changer la date de départ dans les réglages.`, `<button class="btn btn-ghost btn-sm" data-act="settings">Changer la date</button>`);
+  if (cd > N) ban += banner('pre', '🏆', 'Les 50 jours sont bouclés !', 'Continue le check-up : la régularité fixe définitivement ce que tu as appris.', '');
+  if (we) ban += banner('wk', '🏕️', "C'est le week-end !", 'Déclare ce que tu as appris cette semaine et relève le défi de la caravane.', `<a class="btn btn-teal btn-sm" href="#defi">Lancer le défi</a>`);
+  if (due > 0) ban += banner('due', '⏳', `${plural(due, 'révision')} t'attend${due > 1 ? 'ent' : ''}`, 'Les éléments appris reviennent au bon moment pour se graver dans ta mémoire.', `<button class="btn btn-ghost btn-sm" data-act="quick" data-q="due">Réviser</button>`);
+
+  const status = d === cd ? '<span class="chip teal">Aujourd\'hui</span>' : date < today ? (dayState(d) === 'full' ? '<span class="chip teal">Validé</span>' : '<span class="chip rose">À rattraper</span>') : '<span class="chip">À venir</span>';
+  const tile = (lbl, sub, p) => `<button class="ftile" data-act="conj" data-id="${v.id}"><div><small>${lbl}</small><span>${sub}</span></div><b>${p}</b></button>`;
+  const wcard = (w, i) => {
+    const k = wKey(d, i), l = isL(k);
+    return `<div><div class="wcard" data-act="flip"><div class="wcard-in">
+      <div class="wface"><div class="wcard-top"><span class="wnum">MOT ${i + 1}</span>${l ? '<span class="lbadge">✓ appris</span>' : ''}</div>
+        <div class="ar big">${w[0]}</div>${w[3] ? `<div class="pl">pluriel · <span class="ar">${w[3]}</span></div>` : '<div class="pl">&nbsp;</div>'}<div class="hint">Toucher pour révéler</div></div>
+      <div class="wface back"><div class="fr">${w[2]}</div><div class="tr">${w[1]}</div><div class="hint">Toucher pour retourner</div></div>
+    </div></div>
+    <div class="wfoot"><button class="btn btn-sm ${l ? 'btn-done' : 'btn-ghost'}" data-act="learn" data-k="${k}">${l ? '✓ Appris' : 'Marquer appris'}</button><button class="icon-btn sm" data-act="say" data-t="${w[0]}" title="Écouter">${IC.spk}</button></div></div>`;
+  };
+  const allDone = dayState(d) === 'full';
+
+  el.innerHTML = `
+  ${ban}
+  <header class="page-head">
+    <div><div class="eyebrow">Jour ${d} sur ${N} · ${fmt(date)}</div><h1>${d === cd ? 'Ta leçon <em>du jour</em>' : d < cd ? `Retour sur le <em>jour ${d}</em>` : `Aperçu du <em>jour ${d}</em>`}</h1></div>
+    <div class="day-nav">${status}
+      <button class="icon-btn" data-act="goday" data-d="${d - 1}" ${d <= 1 ? 'disabled' : ''} title="Jour précédent">${IC.left}</button>
+      ${d !== clampDay(cd) ? `<button class="btn btn-ghost btn-sm" data-act="goday" data-d="0">Aujourd'hui</button>` : ''}
+      <button class="icon-btn" data-act="goday" data-d="${d + 1}" ${d >= N ? 'disabled' : ''} title="Jour suivant">${IC.right}</button>
+    </div>
+  </header>
+
+  <section class="card hero">
+    <div class="hero-orn">${IC.orn}</div>
+    <div class="hero-main">
+      <div class="eyebrow">Verbe n° ${v.id} · racine <span class="ar" style="font-size:16px;letter-spacing:0">${v.rt}</span></div>
+      <div class="hero-verb ar">${v.ar}</div>
+      <div class="hero-fr">${v.fr}</div>
+      <div class="hero-tr">${v.tr}</div>
+      <div class="hero-meta">${verbChips(v)}</div>
+      <div class="hero-actions">
+        <button class="btn btn-gold" data-act="conj" data-id="${v.id}">${IC.book} Conjugaison complète</button>
+        <button class="btn ${isL(vk) ? 'btn-done' : 'btn-ghost'}" data-act="learn" data-k="${vk}">${isL(vk) ? '✓ Verbe appris' : 'Marquer comme appris'}</button>
+        <button class="icon-btn" data-act="say" data-t="${v.ar}، ${v.pr}" title="Écouter" style="width:46px;height:46px">${IC.spk}</button>
+      </div>
+    </div>
+    <div class="hero-side">
+      ${tile('Accompli', 'هُوَ · il a…', C.past[7].t)}
+      ${tile('Inaccompli', 'هُوَ · il…', C.pres[7].t)}
+      ${tile('Impératif', 'أَنْتَ · ordre', C.imp[0].t)}
+      ${tile('Maṣdar', "nom d'action", v.ms)}
+      ${v.n ? `<div class="note"><span class="note-ic">✦</span><span>${v.n}</span></div>` : ''}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Les 3 mots du jour</h2><small>Retourne chaque carte pour vérifier · ${D.w.filter((_, i) => isL(wKey(d, i))).length}/3 appris</small></div>
+    <div class="words">${D.w.map(wcard).join('')}</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>La phrase du jour</h2><small>Lis-la à voix haute, puis révèle la traduction</small></div>
+    <div class="card sentence">
+      <div style="display:flex;gap:14px;align-items:center;justify-content:space-between"><button class="icon-btn" data-act="say" data-t="${D.s[0]}">${IC.spk}</button><div class="ar">${D.s[0]}</div></div>
+      <div class="fr blur" data-act="unblur">${D.s[1]}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Mini-entraînement</h2><small>8 questions sur le verbe et les mots du jour</small></div>
+    <div id="drill"><div class="card pad" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <p class="muted" style="max-width:560px">Conjugue <span class="ar" style="font-size:20px;color:var(--gold2)">${v.ar}</span> à différentes personnes, reconnais qui parle et vérifie tes 3 mots. Idéal juste après l'étude, puis le soir.</p>
+      <button class="btn btn-gold" data-act="drill" data-d="${d}">${IC.play} Commencer</button></div></div>
+    ${allDone ? '' : `<p class="dim" style="margin-top:12px;font-size:13px">Quand tu te sens prêt, marque le verbe et les 3 mots comme appris : ils entreront dans ton cycle de révision.</p>`}
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Ton parcours</h2><small>Clique sur un jour pour l'ouvrir</small></div>
+    <div class="card pad">${journeyHTML(d)}</div>
+  </section>`;
+}
+function journeyHTML(viewD) {
+  const cd = curDay(), today = todayISO();
+  const cells = VERBS.map(v => {
+    const st = dayState(v.id), late = !st && dateOfDay(v.id) < today;
+    return `<button class="jd ${st} ${late ? 'late' : ''} ${v.id === cd ? 'cur' : ''} ${v.id === viewD ? 'view' : ''}" data-act="goday" data-d="${v.id}" title="Jour ${v.id} · ${v.fr} · ${fmt(dateOfDay(v.id))}">${v.id}</button>`;
+  }).join('');
+  return `<div class="journey">${cells}</div><div class="legend"><span><i class="full"></i>Jour complet</span><span><i class="half"></i>En partie</span><span><i class="late"></i>À rattraper</span><span><i class="cur"></i>Aujourd'hui</span></div>`;
+}
+
+/* ==========================================================
+   Modale de conjugaison
+   ========================================================== */
+function openModal(html, narrow) {
+  const m = $('#modal'), c = $('#modalCard');
+  c.className = 'modal-card' + (narrow ? ' narrow' : ''); c.innerHTML = html; m.hidden = false; c.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() { CONJ_ID = null; $('#modal').hidden = true; document.body.style.overflow = ''; }
+const modalOpen = () => !$('#modal').hidden;
+let CONJ_ID = null;
+function openConj(id, keepHide) {
+  id = Math.min(N, Math.max(1, id)); CONJ_ID = id;
+  const v = VERBS[id - 1], C = conj(v), k = vKey(id), l = isL(k);
+  const hidden = keepHide && $('#cg') && $('#cg').classList.contains('hide-forms');
+  const row = (gp, p, sep) => `<div class="crow ${sep ? 'sep' : ''}"><div class="pron"><span class="ar">${PERS[gp].ar}</span><small>${PERS[gp].fr}</small></div><div class="cform">${formHTML(p)}</div><button class="icon-btn sm say" data-act="say" data-t="${p.t}" title="Écouter">${IC.spk}</button></div>`;
+  const box = (t, rows) => `<div class="cbox"><div class="cbox-h"><div><b>${TN[t]}</b><br><span>${TNS[t]}</span></div><span class="ar">${TN_AR[t]}</span></div>${rows}</div>`;
+  const past = C.past.map((p, i) => row(i, p, i === 2 || i === 7)).join('');
+  const pres = C.pres.map((p, i) => row(i, p, i === 2 || i === 7)).join('');
+  const imp = C.imp.map((p, i) => row(IMP_P[i], p, false)).join('');
+  openModal(`
+    <div class="m-head">
+      <div class="m-verb ar">${v.ar}</div>
+      <div class="m-info">
+        <div class="eyebrow">Jour ${v.id} · racine <span class="ar" style="font-size:15px;letter-spacing:0">${v.rt}</span></div>
+        <div class="fr">${v.fr}</div>
+        <div class="tr">${v.tr} · maṣdar <span class="ar" style="font-size:21px;color:var(--gold2);font-style:normal">${v.ms}</span></div>
+        <div class="chips">${verbChips(v)}</div>
+      </div>
+      <div class="m-actions">
+        <button class="icon-btn" data-act="conj" data-id="${id - 1}" ${id <= 1 ? 'disabled' : ''} title="Verbe précédent (←)">${IC.left}</button>
+        <button class="icon-btn" data-act="conj" data-id="${id + 1}" ${id >= N ? 'disabled' : ''} title="Verbe suivant (→)">${IC.right}</button>
+        <button class="btn btn-sm btn-ghost" data-act="hideforms">${IC.eye} Mode révision</button>
+        <button class="btn btn-sm ${l ? 'btn-done' : 'btn-ghost'}" data-act="learn" data-k="${k}">${l ? '✓ Appris' : 'Marquer appris'}</button>
+        <button class="icon-btn" data-act="close-modal" title="Fermer (Échap)">${IC.x}</button>
+      </div>
+    </div>
+    <div class="m-body">
+      ${v.n ? `<div class="note"><span class="note-ic">✦</span><span>${v.n}</span></div>` : ''}
+      <div class="conj-grid ${hidden ? 'hide-forms' : ''}" id="cg" style="margin-top:18px">${box('past', past)}${box('pres', pres)}${box('imp', imp)}</div>
+      <div class="legend-af"><span><span class="cform" style="font-size:20px"><span class="af">يَـ</span>…<span class="af">ـُونَ</span></span> en or : préfixes et terminaisons — le radical reste en blanc.</span><span>« Mode révision » : les formes sont floutées, clique pour les révéler une à une.</span></div>
+    </div>`);
+}
+
+/* ==========================================================
+   Vue : les 50 verbes
+   ========================================================== */
+const VF = { q: '', f: 'all' }, WF = { q: '', f: 'all' };
+function renderVerbs(el) {
+  const segs = [['all', 'Tous'], ['l', 'Appris'], ['nl', 'À apprendre'], ['due', 'À réviser']];
+  el.innerHTML = `
+  <header class="page-head"><div><div class="eyebrow">Programme · 1 verbe par jour</div><h1>Les <em>50 verbes</em></h1>
+  <p class="lead">Classés par jour d'apprentissage. Clique sur une ligne pour afficher la conjugaison complète : accompli, inaccompli et impératif, à toutes les personnes.</p></div></header>
+  <div class="toolbar">
+    <label class="search">${IC.search}<input id="vq" placeholder="Rechercher : écrire, kataba, كتب…" value="${VF.q}"></label>
+    <div class="seg" id="vf">${segs.map(([k, t]) => `<button data-f="${k}" class="${VF.f === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+    <span class="count" id="vc"></span>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Jour</th><th style="text-align:right">Accompli</th><th style="text-align:right">Inaccompli</th><th style="text-align:right">Impératif</th><th style="text-align:right">Maṣdar</th><th>Sens</th><th>Type</th><th>Maîtrise</th><th>Appris</th></tr></thead>
+    <tbody id="vb"></tbody></table></div>`;
+  const cd = curDay(), due = new Set(dueKeys());
+  const draw = () => {
+    const q = fold(VF.q.trim());
+    const list = VERBS.filter(v => {
+      const k = vKey(v.id), l = isL(k);
+      if (VF.f === 'l' && !l) return false; if (VF.f === 'nl' && l) return false; if (VF.f === 'due' && !due.has(k)) return false;
+      return !q || fold([v.ar, v.pr, v.ms, v.fr, v.tr, v.c].join(' ')).includes(q);
+    });
+    $('#vb').innerHTML = list.map(v => {
+      const k = vKey(v.id), l = isL(k);
+      return `<tr data-act="conj" data-id="${v.id}" class="${l ? 'is-l' : ''}">
+        <td><span class="daynum ${v.id === cd ? 'today' : ''}">J${v.id}</span></td>
+        <td class="tcol-ar">${v.ar}</td><td class="tcol-ar2">${v.pr}</td><td class="tcol-ar2">${conj(v).imp[0].t}</td><td class="tcol-ar2">${v.ms}</td>
+        <td class="fr">${v.fr}<div class="tr">${v.tr}</div></td>
+        <td><div class="chips"><span class="chip gold">F. ${v.f}</span><span class="chip">${v.c}</span></div></td>
+        <td>${dots(k)}</td>
+        <td><button class="check ${l ? 'on' : ''}" data-act="learn" data-k="${k}" title="${l ? 'Appris' : 'Marquer comme appris'}">${IC.check}</button></td></tr>`;
+    }).join('') || `<tr><td colspan="9"><div class="empty">Aucun verbe ne correspond.</div></td></tr>`;
+    $('#vc').textContent = `${list.length} / ${N} verbes · ${ALL_V.filter(isL).length} appris`;
+  };
+  $('#vq').oninput = e => { VF.q = e.target.value; draw(); };
+  $('#vf').onclick = e => { const b = e.target.closest('button'); if (!b) return; VF.f = b.dataset.f; $$('#vf button').forEach(x => x.classList.toggle('on', x === b)); draw(); };
+  draw();
+}
+
+/* ==========================================================
+   Vue : vocabulaire
+   ========================================================== */
+function renderVocab(el) {
+  const segs = [['all', 'Tous'], ['l', 'Appris'], ['nl', 'À apprendre'], ['now', "Jusqu'à aujourd'hui"]];
+  el.innerHTML = `
+  <header class="page-head"><div><div class="eyebrow">Programme · 3 mots par jour</div><h1>Le <em>vocabulaire</em></h1>
+  <p class="lead">150 mots choisis pour aller avec le verbe du jour : tu peux immédiatement les employer ensemble. Active « Masquer le français » pour t'auto-tester.</p></div>
+  <label class="toggle"><input type="checkbox" id="hfr" ${S.hideFr ? 'checked' : ''}><i></i>Masquer le français</label></header>
+  <div class="toolbar">
+    <label class="search">${IC.search}<input id="wq" placeholder="Rechercher : maison, bayt, بيت…" value="${WF.q}"></label>
+    <div class="seg" id="wf">${segs.map(([k, t]) => `<button data-f="${k}" class="${WF.f === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+    <span class="count" id="wc"></span>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Jour</th><th style="text-align:right">Mot</th><th style="text-align:right">Pluriel</th><th>Translittération</th><th>Sens</th><th>Maîtrise</th><th></th><th>Appris</th></tr></thead>
+    <tbody id="wb"></tbody></table></div>`;
+  const cd = curDay();
+  const draw = () => {
+    const q = fold(WF.q.trim()); let html = '', n = 0;
+    DAYS.forEach((D, di) => {
+      const d = di + 1;
+      if (WF.f === 'now' && d > Math.max(1, cd)) return;
+      const rows = D.w.map((w, i) => {
+        const k = wKey(d, i), l = isL(k);
+        if (WF.f === 'l' && !l) return ''; if (WF.f === 'nl' && l) return '';
+        if (q && !fold(w.join(' ')).includes(q)) return '';
+        n++;
+        return `<tr class="${l ? 'is-l' : ''}" style="cursor:default">
+          <td><span class="daynum ${d === cd ? 'today' : ''}">J${d}</span></td>
+          <td class="tcol-ar">${w[0]}</td><td class="tcol-ar2">${w[3] || '<span class="dim" style="font-family:var(--ui);font-size:13px">—</span>'}</td>
+          <td><span class="tr">${w[1]}</span></td>
+          <td class="fr"><span class="${S.hideFr ? 'blurfr' : ''}" data-act="unblurfr" style="cursor:${S.hideFr ? 'pointer' : 'default'}">${w[2]}</span></td>
+          <td>${dots(k)}</td>
+          <td><button class="icon-btn sm" data-act="say" data-t="${w[0]}" title="Écouter">${IC.spk}</button></td>
+          <td><button class="check ${l ? 'on' : ''}" data-act="learn" data-k="${k}">${IC.check}</button></td></tr>`;
+      }).join('');
+      if (rows) html += `<tr class="grp"><td colspan="8">Jour ${d} · avec <span class="ar" style="font-size:17px;letter-spacing:0;color:var(--gold2)">${VERBS[di].ar}</span> <span style="letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600">(${VERBS[di].fr})</span></td></tr>` + rows;
+    });
+    $('#wb').innerHTML = html || `<tr><td colspan="8"><div class="empty">Aucun mot ne correspond.</div></td></tr>`;
+    $('#wc').textContent = `${n} mots affichés · ${ALL_W.filter(isL).length} / ${ALL_W.length} appris`;
+  };
+  $('#wq').oninput = e => { WF.q = e.target.value; draw(); };
+  $('#wf').onclick = e => { const b = e.target.closest('button'); if (!b) return; WF.f = b.dataset.f; $$('#wf button').forEach(x => x.classList.toggle('on', x === b)); draw(); };
+  $('#hfr').onchange = e => { S.hideFr = e.target.checked; save(); draw(); };
+  draw();
+}
+
+/* ==========================================================
+   Générateurs de questions
+   ========================================================== */
+const persLbl = gp => `<span class="ar" style="font-size:24px">${PERS[gp].ar}</span> <small>${PERS[gp].fr}</small>`;
+function optsFrom(correct, pool, n = 3) {
+  const ds = shuffle(uniq(pool.filter(h => h !== correct))).slice(0, n);
+  return shuffle([{ h: correct, ok: true }, ...ds.map(h => ({ h }))]);
+}
+function nearWords(k) { // distracteurs : de préférence des mots proches dans le programme
+  const d = item(k).day;
+  const near = ALL_W.filter(x => x !== k && Math.abs(item(x).day - d) <= 12);
+  return shuffle(near.length >= 6 ? near : ALL_W.filter(x => x !== k)).map(item);
+}
+function qVocab(k, dir) {
+  const w = item(k), others = nearWords(k);
+  if (dir === 'ar') return { key: k, kind: 'Vocabulaire · arabe → français', prompt: w.ar, pAr: true, sub: w.pl ? `pluriel · <span class="ar">${w.pl}</span>` : '', opts: optsFrom(w.fr, others.map(o => o.fr)), answerHTML: `<b>${w.fr}</b>`, after: w.tr, recap: `<span class="ar">${w.ar}</span>`, say: w.ar };
+  return { key: k, kind: 'Vocabulaire · français → arabe', prompt: w.fr, sub: '', oAr: true, opts: optsFrom(w.ar, others.map(o => o.ar)), answerHTML: `<span class="ar">${w.ar}</span>`, after: w.tr, recap: w.fr };
+}
+function qMeaning(v) {
+  return { key: vKey(v.id), kind: 'Sens du verbe', prompt: v.ar, pAr: true, sub: `inaccompli · <span class="ar">${v.pr}</span>`, opts: optsFrom(v.fr, shuffle(VERBS.filter(x => x !== v)).map(x => x.fr)), answerHTML: `<b>${v.fr}</b>`, after: v.tr, recap: `<span class="ar">${v.ar}</span>` };
+}
+function qConj(v, t, li) {
+  const C = conj(v), gp = t === 'imp' ? IMP_P[li] : li, correct = C[t][li].t;
+  let pool = C[t].map(p => p.t);
+  if (t !== 'imp') pool = pool.concat(C[t === 'past' ? 'pres' : 'past'][li].t);
+  return {
+    key: vKey(v.id), meta: { t, p: gp }, kind: `Conjugaison · ${TN[t]}`,
+    prompt: `<span class="pr-ar">${PERS[gp].ar}</span> <span class="muted" style="font-size:20px">(${PERS[gp].fr})</span>`,
+    sub: `${TN[t]} (${TNS[t].split(' · ')[0]}) de <span class="ar">${v.ar}</span> — ${v.fr}`,
+    oAr: true, opts: optsFrom(correct, pool), answerHTML: `<span class="ar">${correct}</span>`,
+    recap: `${PERS[gp].fr} · ${TN[t]} · <span class="ar">${v.ar}</span>`,
+  };
+}
+function qPron(v, t, li) {
+  const C = conj(v), form = C[t][li].t, persons = t === 'imp' ? IMP_P : PERS.map((_, i) => i);
+  const gp = t === 'imp' ? IMP_P[li] : li;
+  const wrong = persons.filter((p, j) => C[t][j].t !== form);
+  const ds = shuffle(wrong).slice(0, 3);
+  const opts = shuffle([{ h: persLbl(gp), ok: true }, ...ds.map(p => ({ h: persLbl(p) }))]);
+  const all = persons.filter((p, j) => C[t][j].t === form).map(p => `${PERS[p].fr}`).join(' / ');
+  return {
+    key: vKey(v.id), meta: { t, p: gp }, kind: `Qui parle ? · ${TN[t]}`, prompt: form, pAr: true,
+    sub: `${TN[t]} de <span class="ar">${v.ar}</span> (${v.fr})`, opts, answerHTML: persLbl(gp) + (all.includes('/') ? ` <span class="muted">(forme commune : ${all})</span>` : ''),
+    recap: `<span class="ar">${form}</span>`,
+  };
+}
+function qFlash(k) {
+  const it = item(k);
+  if (it.type === 'v') {
+    const v = it.v, C = conj(v);
+    return { flash: true, key: k, kind: 'Rappel actif · verbe', front: v.fr, fsub: "Dis à voix haute l'accompli, l'inaccompli et l'impératif (أَنْتَ)", back: `<div class="ar">${v.ar} · ${v.pr} · ${C.imp[0].t}</div><div class="muted">${v.tr} · maṣdar <span class="ar" style="font-size:22px">${v.ms}</span></div>`, recap: v.fr, answerHTML: `<span class="ar">${v.ar}</span>` };
+  }
+  return { flash: true, key: k, kind: 'Rappel actif · vocabulaire', front: it.fr, fsub: 'Dis le mot en arabe (et son pluriel si tu le connais)', back: `<div class="ar">${it.ar}</div><div class="muted">${it.tr}${it.pl ? ` · pluriel <span class="ar" style="font-size:24px">${it.pl}</span>` : ''}</div>`, recap: it.fr, answerHTML: `<span class="ar">${it.ar}</span>` };
+}
+function makeQs(keys, n, types = ['vocab', 'meaning', 'conj', 'pron']) {
+  const vs = keys.filter(k => k[0] === 'v'), ws = keys.filter(k => k[0] === 'w');
+  const avail = types.filter(t => t === 'vocab' ? ws.length : t === 'flash' ? keys.length : vs.length);
+  if (!avail.length) return [];
+  const today = todayISO();
+  const prio = k => { const r = S.srs[k]; return (r ? r.b - (r.d <= today ? 3 : 0) : -1) + Math.random() * 2.5; };
+  const vq = [...vs].sort((a, b) => prio(a) - prio(b)), wq = [...ws].sort((a, b) => prio(a) - prio(b)), fq = shuffle(keys);
+  let vi = 0, wi = 0, fi = 0; const out = [];
+  for (let i = 0; i < n; i++) {
+    const t = pick(avail);
+    if (t === 'vocab') out.push(qVocab(wq[wi++ % wq.length], Math.random() < .5 ? 'ar' : 'fr'));
+    else if (t === 'flash') out.push(qFlash(fq[fi++ % fq.length]));
+    else {
+      const v = item(vq[vi++ % vq.length]).v;
+      if (t === 'meaning') out.push(qMeaning(v));
+      else { const tn = pick(['past', 'pres', 'pres', 'imp']), li = tn === 'imp' ? rnd(5) : rnd(13); out.push(t === 'conj' ? qConj(v, tn, li) : qPron(v, tn, li)); }
+    }
+  }
+  return out;
+}
+
+/* ==========================================================
+   Moteur de quiz (QCM + flashcards)
+   ========================================================== */
+function runQuiz(el, qs, o = {}) {
+  let i = 0, timer = null, left = o.time || 0, ended = false;
+  const res = { n: 0, ok: 0, mistakes: [] };
+  el.innerHTML = `<div class="quiz">${o.bare ? '' : `<div class="quiz-top"><span id="qzc"></span><span id="qzt">${o.label || ''}</span></div><div class="qbar ${o.time ? 'timer' : ''}"><i></i></div>`}<div class="${o.bare ? '' : 'card '}qcard" id="qzb" style="position:relative"></div></div>`;
+  const bar = $('.qbar i', el), body = $('#qzb', el), cnt = $('#qzc', el);
+  if (o.time) {
+    bar.style.width = '100%'; $('#qzt', el).textContent = `⏱ ${left} s`;
+    timer = setInterval(() => { left--; bar.style.width = (100 * left / o.time) + '%'; $('#qzt', el).textContent = `⏱ ${Math.max(0, left)} s`; if (left <= 0) end(); }, 1000);
+    TIMERS.push(timer);
+  }
+  function end() { if (ended) return; ended = true; clearInterval(timer); KEYH = null; if (o.onDone) o.onDone(res); else showResult(el, res, {}); }
+  function next() { i++; show(); }
+  function show() {
+    if (ended) return;
+    if (i >= qs.length) return end();
+    const q = qs[i];
+    if (cnt) cnt.textContent = o.time ? `Question ${i + 1}` : `Question ${i + 1} / ${qs.length}`;
+    if (bar && !o.time) bar.style.width = (100 * i / qs.length) + '%';
+    q.flash ? flash(q) : mcq(q);
+  }
+  function answered(q, ok) {
+    res.n++; if (ok) res.ok++; else res.mistakes.push({ key: q.key, prompt: q.recap || q.prompt, answer: q.answerHTML });
+    record(q.key, ok, q.meta); sfx(ok);
+    const pts = o.onAnswer ? o.onAnswer(ok, q) : null;
+    if (pts) { const f = document.createElement('div'); f.className = 'fx-float'; f.textContent = '+' + pts; body.appendChild(f); setTimeout(() => f.remove(), 1000); }
+    save();
+  }
+  function mcq(q) {
+    body.innerHTML = `<div class="qkind">${q.kind}${q.say ? ` <button class="icon-btn sm" data-act="say" data-t="${q.say}">${IC.spk}</button>` : ''}</div>
+      <div class="qprompt ${q.pAr ? 'ar' : ''}">${q.prompt}</div><div class="qsub">${q.sub || ''}</div>
+      <div class="opts">${q.opts.map((op, j) => `<button class="opt" data-j="${j}"><kbd>${j + 1}</kbd><span class="${q.oAr ? 'ar' : ''}">${op.h}</span></button>`).join('')}</div>
+      <div class="qfeed"></div><div class="qnext"></div>`;
+    let done = false;
+    const choose = j => {
+      if (done || ended || !q.opts[j]) return; done = true;
+      const ok = !!q.opts[j].ok, btns = $$('.opt', body);
+      btns.forEach((b, k) => { b.disabled = true; if (q.opts[k].ok) b.classList.add('good'); });
+      if (!ok) btns[j].classList.add('bad');
+      answered(q, ok);
+      const fb = $('.qfeed', body); fb.className = 'qfeed ' + (ok ? 'ok' : 'ko');
+      fb.innerHTML = ok ? `${pick(['Excellent !', 'Bravo !', 'Parfait !', 'Exact !', 'Bien vu !', 'Mumtāz !'])}${q.after ? ` <span class="muted" style="font-weight:500">· ${q.after}</span>` : ''}` : `Réponse : ${q.answerHTML}${q.after ? ` <span class="muted" style="font-weight:500">· ${q.after}</span>` : ''}`;
+      if (o.auto) setTimeout(next, ok ? 520 : 1400);
+      else { $('.qnext', body).innerHTML = `<button class="btn btn-gold" id="qn">Continuer <kbd style="opacity:.6;font:700 11px var(--ui)">Entrée</kbd></button>`; $('#qn', body).onclick = next; }
+    };
+    $('.opts', body).onclick = e => { const b = e.target.closest('.opt'); if (b) choose(+b.dataset.j); };
+    KEYH = e => {
+      if (!done && /^[1-4]$/.test(e.key)) choose(+e.key - 1);
+      else if (done && !o.auto && e.key === 'Enter') { e.preventDefault(); next(); }
+    };
+  }
+  function flash(q) {
+    body.innerHTML = `<div class="qkind">${q.kind}</div><div class="qprompt">${q.front}</div><div class="qsub">${q.fsub}</div>
+      <div id="fbk"></div><div class="qnext"><button class="btn btn-ghost" id="rev">${IC.eye} Révéler la réponse</button></div>`;
+    let stage = 0;
+    const reveal = () => {
+      stage = 1;
+      $('#fbk', body).innerHTML = `<div class="flash-back">${q.back}</div>`;
+      $('.qnext', body).innerHTML = `<div class="btn-row" style="margin-top:0"><button class="btn btn-teal" id="fy">✓ Je savais <kbd style="opacity:.6;font:700 11px var(--ui)">1</kbd></button><button class="btn btn-ghost" id="fn">✗ À revoir <kbd style="opacity:.6;font:700 11px var(--ui)">2</kbd></button></div>`;
+      $('#fy', body).onclick = () => grade(true); $('#fn', body).onclick = () => grade(false);
+    };
+    const grade = ok => { if (stage !== 1) return; stage = 2; answered(q, ok); next(); };
+    $('#rev', body).onclick = reveal;
+    KEYH = e => { if (stage === 0 && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); reveal(); } else if (stage === 1 && (e.key === '1' || e.key === '2')) grade(e.key === '1'); };
+  }
+  show();
+  return { stop: end };
+}
+function ringSVG(p, color = 'var(--gold)') {
+  const r = 70, c = 2 * Math.PI * r;
+  return `<svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="${r}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="12"/><circle cx="85" cy="85" r="${r}" fill="none" stroke="${color}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p / 100)}" style="transition:stroke-dashoffset 1s"/></svg>`;
+}
+function showResult(el, res, o) {
+  const p = pct(res.ok, res.n);
+  const msg = p >= 90 ? 'Remarquable, continue comme ça !' : p >= 70 ? 'Très bon travail !' : p >= 50 ? 'Pas mal — les erreurs reviendront vite en révision.' : 'On consolide : refais un tour sur tes erreurs.';
+  el.innerHTML = `<div class="card result">
+    <div class="ring">${ringSVG(p, p >= 70 ? 'var(--teal)' : p >= 50 ? 'var(--gold)' : 'var(--rose)')}<div class="ring-txt"><div><b>${p}%</b><small>${res.ok} / ${res.n}</small></div></div></div>
+    <h2>${msg}</h2>
+    ${res.mistakes.length ? `<div class="mist"><div class="eyebrow" style="margin-bottom:4px">À retravailler</div>${res.mistakes.map(m => `<div class="mist-row"><span>${m.prompt}</span><span>${m.answer}</span></div>`).join('')}</div>` : '<p class="muted" style="margin-top:8px">Aucune erreur. ✨</p>'}
+    <div class="btn-row">
+      ${o.again ? '<button class="btn btn-gold" id="rAgain">Recommencer</button>' : ''}
+      ${o.retry ? '<button class="btn btn-ghost" id="rRetry">Revoir mes erreurs</button>' : ''}
+      ${o.noBack ? '' : '<button class="btn btn-ghost" data-act="nav" data-h="checkup">Retour au check-up</button>'}
+    </div></div>`;
+  if (o.again) $('#rAgain', el).onclick = o.again;
+  if (o.retry) $('#rRetry', el).onclick = o.retry;
+  if (p >= 90 && res.n >= 5) confetti();
+}
+
+/* ==========================================================
+   Vue : check-up
+   ========================================================== */
+const CK = { scope: 'learned', types: ['vocab', 'meaning', 'conj', 'pron'], len: 15 };
+const TYPES = [['vocab', 'Vocabulaire'], ['meaning', 'Sens des verbes'], ['conj', 'Conjugaison'], ['pron', 'Reconnaître la personne'], ['flash', 'Flashcards (rappel actif)']];
+function weekKeys(mon) { const out = []; for (let d = 1; d <= N; d++) { const ds = dateOfDay(d); if (ds >= mon && ds <= addDays(mon, 6)) out.push(...dayKeys(d)); } return out; }
+function scopeKeys(sc) {
+  const cd = curDay();
+  if (sc === 'learned') return Object.keys(S.learned);
+  if (sc === 'program') return cd < 1 ? [] : VERBS.filter(v => v.id <= cd).flatMap(v => dayKeys(v.id));
+  if (sc === 'week') return weekKeys(mondayOf(todayISO())).filter(k => item(k).day <= Math.max(cd, 0) || isL(k));
+  if (sc === 'due') return dueKeys();
+  return [...ALL_V, ...ALL_W];
+}
+function renderCheckup(el) {
+  if (PENDING) { const f = PENDING; PENDING = null; return f(); }
+  const due = dueKeys().length, L = Object.keys(S.learned).length, cd = curDay();
+  const scopes = [['learned', `Mes acquis (${L})`], ['program', "Programme jusqu'à aujourd'hui"], ['week', 'Cette semaine'], ['all', 'Les 50 jours']];
+  el.innerHTML = `
+  <header class="page-head"><div><div class="eyebrow">Évaluation</div><h1>Le <em>check-up</em></h1>
+  <p class="lead">Teste-toi quand tu veux. Chaque réponse nourrit ta répétition espacée : ce que tu rates revient vite, ce que tu maîtrises s'espace dans le temps.</p></div></header>
+  <div class="grid g3">
+    <div class="card quick" data-act="quick" data-q="due"><div class="qi" style="background:var(--rosebg)">⏳</div><div class="big">${due}</div><b>Révision intelligente</b><p>Les éléments dont l'échéance est arrivée, en priorité ceux que tu rates.</p></div>
+    <div class="card quick" data-act="quick" data-q="today"><div class="qi">☀️</div><div class="big">J${clampDay(cd)}</div><b>Le jour J</b><p>Verbe et mots du jour : conjugaison, sens, reconnaissance de la personne.</p></div>
+    <div class="card quick" data-act="quick" data-q="flash"><div class="qi" style="background:var(--tealbg)">🧠</div><div class="big">${L}</div><b>Rappel actif</b><p>Flashcards sur tes acquis : tu produis la réponse de tête, puis tu t'auto-évalues.</p></div>
+  </div>
+  <section class="section"><div class="section-head"><h2>Check-up personnalisé</h2></div>
+    <div class="card cfg">
+      <div class="cfg-row"><label>Périmètre</label><div class="seg" id="ckS">${scopes.map(([k, t]) => `<button data-v="${k}" class="${CK.scope === k ? 'on' : ''}">${t}</button>`).join('')}</div></div>
+      <div class="cfg-row"><label>Exercices</label><div class="tchips" id="ckT">${TYPES.map(([k, t]) => `<button class="tchip ${CK.types.includes(k) ? 'on' : ''}" data-v="${k}">${t}</button>`).join('')}</div></div>
+      <div class="cfg-row"><label>Nombre de questions</label><div class="seg" id="ckL">${[10, 15, 25, 40].map(n => `<button data-v="${n}" class="${CK.len === n ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+      <div class="btn-row" style="justify-content:flex-start;margin-top:18px"><button class="btn btn-gold" id="ckGo">${IC.play} Lancer le check-up</button><span class="muted" id="ckInfo" style="align-self:center;font-size:13px"></span></div>
+    </div></section>`;
+  const info = () => { const ks = scopeKeys(CK.scope); $('#ckInfo').textContent = `${ks.filter(k => k[0] === 'v').length} verbes · ${ks.filter(k => k[0] === 'w').length} mots dans ce périmètre`; };
+  $('#ckS').onclick = e => { const b = e.target.closest('button'); if (!b) return; CK.scope = b.dataset.v; $$('#ckS button').forEach(x => x.classList.toggle('on', x === b)); info(); };
+  $('#ckL').onclick = e => { const b = e.target.closest('button'); if (!b) return; CK.len = +b.dataset.v; $$('#ckL button').forEach(x => x.classList.toggle('on', x === b)); };
+  $('#ckT').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.v; CK.types = CK.types.includes(k) ? CK.types.filter(x => x !== k) : [...CK.types, k]; b.classList.toggle('on'); };
+  $('#ckGo').onclick = () => {
+    if (!CK.types.length) return toast('Choisis au moins un type d’exercice.');
+    const ks = scopeKeys(CK.scope);
+    if (!ks.length) return toast(CK.scope === 'learned' ? 'Tu n’as encore rien marqué comme appris : commence par la leçon du jour, ou choisis « Les 50 jours ».' : 'Rien dans ce périmètre pour l’instant.');
+    startCheckup(ks, CK.types, CK.len, 'Check-up personnalisé');
+  };
+  info();
+}
+function startCheckup(keys, types, len, title) {
+  const qs = makeQs(keys, len, types);
+  if (!qs.length) { toast('Pas assez d’éléments pour ces exercices — élargis le périmètre ou ajoute un type.'); return false; }
+  const el = $('#view');
+  el.innerHTML = `<header class="page-head"><div><div class="eyebrow">Check-up</div><h1>${title}</h1></div><button class="btn btn-ghost" data-act="nav" data-h="checkup">Quitter</button></header><div id="qz"></div><p class="dim" style="text-align:center;margin-top:16px;font-size:12.5px">Raccourcis : touches 1 à 4 pour répondre, Entrée pour continuer.</p>`;
+  runQuiz($('#qz'), qs, {
+    onDone: res => {
+      S.sessions.push({ d: todayISO(), k: 'quiz', n: res.n, ok: res.ok }); save();
+      const mk = uniq(res.mistakes.map(m => m.key));
+      showResult($('#qz'), res, {
+        again: () => startCheckup(keys, types, len, title),
+        retry: mk.length ? () => startCheckup(mk, types.filter(t => t !== 'flash').length ? types.filter(t => t !== 'flash') : types, Math.max(5, mk.length * 2), 'Revoir mes erreurs') : null,
+      });
+    },
+  });
+  return true;
+}
+function quick(kind) {
+  const cd = clampDay(curDay());
+  const run = () => {
+    if (kind === 'due') { const ks = dueKeys(); if (!ks.length) { toast('Aucune révision due : tout est à jour ✨'); return renderCheckup($('#view')); } startCheckup(ks, ['vocab', 'meaning', 'conj', 'pron'], Math.min(30, Math.max(10, ks.length * 2)), 'Révision intelligente'); }
+    else if (kind === 'today') startCheckup(dayKeys(cd), ['vocab', 'conj', 'pron', 'meaning'], 12, `Le jour ${cd}`);
+    else { const ks = Object.keys(S.learned); if (!ks.length) { toast('Marque d’abord des éléments comme appris.'); return renderCheckup($('#view')); } startCheckup(ks, ['flash'], Math.min(20, ks.length), 'Rappel actif'); }
+  };
+  if (curView() === 'checkup') { TIMERS.forEach(clearInterval); KEYH = null; run(); window.scrollTo(0, 0); }
+  else { PENDING = run; location.hash = 'checkup'; }
+}
+
+/* ==========================================================
+   Vue : défi du week-end (déclaration + jeu)
+   ========================================================== */
+let G = null, DW = null;
+const STAGES = {
+  mem: { ic: '🃏', name: 'Le souk des paires', desc: 'Retrouve les paires arabe ↔ français. Plus tu es rapide et précis, plus tu gagnes de dinars.' },
+  forge: { ic: '⚒️', name: 'La forge', desc: 'Forge la bonne forme verbale : choisis le préfixe et la terminaison qui correspondent à la personne et au temps demandés.' },
+  pron: { ic: '🎭', name: 'Le pronom caché', desc: 'Une forme conjuguée apparaît : retrouve qui parle. Indispensable pour lire sans hésiter.' },
+  scribe: { ic: '✍️', name: 'Le scribe', desc: "Reconstitue les phrases de la semaine dans l'ordre. Attention : une tuile piège (mauvaise conjugaison) s'est glissée parmi les mots." },
+  sprint: { ic: '🐪', name: 'La course de la caravane', desc: '60 secondes de questions en rafale. Enchaîne les bonnes réponses pour multiplier tes gains (combo jusqu’à ×4).' },
+};
+function renderDefi(el) {
+  const today = todayISO(), mon = DW || mondayOf(today), sun = addDays(mon, 6);
+  const days = []; for (let d = 1; d <= N; d++) { const ds = dateOfDay(d); if (ds >= mon && ds <= sun) days.push(d); }
+  const rec = S.weeks[mon];
+  const sel = new Set(rec ? [...rec.v, ...rec.w] : days.flatMap(d => dayKeys(d).filter(k => isL(k) || dateOfDay(d) <= today)));
+  const ditem = k => { const it = item(k), on = sel.has(k); return `<button class="ditem ${it.type === 'v' ? 'verb' : ''} ${on ? 'on' : ''}" data-k="${k}"><span class="check ${on ? 'on' : ''}">${IC.check}</span><span class="ar">${it.ar}</span><small>${it.fr}</small></button>`; };
+  const dayRow = d => `<div class="decl-day"><div class="dd"><b>Jour ${d}</b>${fmt(dateOfDay(d))}</div><div class="decl-items">${dayKeys(d).map(ditem).join('')}</div></div>`;
+  const others = VERBS.map(v => v.id).filter(d => !days.includes(d));
+  const we = [0, 6].includes(new Date().getDay()), isCur = mon === mondayOf(today);
+  const past = Object.entries(S.weeks).filter(([, w]) => w.plays).sort((a, b) => b[0].localeCompare(a[0]));
+
+  el.innerHTML = `
+  <header class="page-head"><div><div class="eyebrow">Chaque week-end</div><h1>Le défi de la <em>caravane</em></h1>
+    <p class="lead">Déclare ce que tu as appris cette semaine, puis traverse 5 étapes de jeu qui t'obligent à <b>utiliser</b> tes verbes et tes mots : paires, forge de conjugaison, pronom caché, phrases à reconstruire et course contre la montre.</p></div></header>
+  ${isCur && !we ? banner('pre', '📅', 'Le défi est conçu pour le samedi ou le dimanche', 'Mais rien ne t’empêche de t’entraîner dès maintenant.', '') : ''}
+  <div class="card">
+    <div class="pad wk-head" style="justify-content:space-between;border-bottom:1px solid var(--line)">
+      <div class="wk-head"><button class="icon-btn" data-act="wk" data-o="-7">${IC.left}</button><div class="wk-title">Semaine du ${fmt(mon)} au ${fmt(sun)}</div><button class="icon-btn" data-act="wk" data-o="7">${IC.right}</button></div>
+      <div class="chips">${rec && rec.plays ? `<span class="chip gold">Record : ${rec.best} dinars</span><span class="chip">${'★'.repeat(rec.stars || 0)}${'☆'.repeat(3 - (rec.stars || 0))}</span><span class="chip">${plural(rec.plays, 'partie')}</span>` : rec ? '<span class="chip teal">Semaine déclarée</span>' : '<span class="chip">Pas encore déclarée</span>'}</div>
+    </div>
+    <div style="padding:6px 4px">
+      ${days.length ? `<div style="padding:14px 20px 0" class="eyebrow">Programme de cette semaine — décoche ce que tu n'as pas vraiment appris</div>${days.map(dayRow).join('')}` : `<div class="empty">Aucun jour du programme ne tombe cette semaine.<br>Ajoute ci-dessous les éléments que tu veux travailler.</div>`}
+      <div style="padding:0 20px 18px"><details class="more"><summary>Ajouter d'autres éléments (rattrapage, mots déjà connus…)</summary><div style="margin-top:10px">${others.map(dayRow).join('')}</div></details></div>
+    </div>
+    <div class="decl-foot">
+      <div><div id="dCount" style="font-weight:800"></div><label class="toggle" style="margin-top:8px"><input type="checkbox" id="dCumul" checked><i></i>Mélanger avec mes acquis des semaines précédentes</label></div>
+      <button class="btn btn-gold" id="dGo">${IC.play} Valider ma semaine & lancer le défi</button>
+    </div>
+  </div>
+  ${past.length ? `<section class="section"><div class="section-head"><h2>Mes défis précédents</h2></div><div class="grid g3">${past.map(([m, w]) => `<div class="card pad"><div class="eyebrow">Semaine du ${fmt(m)}</div><div style="font-family:var(--display);font-size:30px;font-weight:600;margin-top:6px">${w.best} <span class="muted" style="font-size:16px">dinars</span></div><div style="color:var(--gold2);font-size:20px;letter-spacing:3px">${'★'.repeat(w.stars || 0)}<span class="dim">${'★'.repeat(3 - (w.stars || 0))}</span></div><div class="muted" style="font-size:13px">${plural(w.v.length, 'verbe')} · ${plural(w.w.length, 'mot')} · ${plural(w.plays, 'partie')}</div></div>`).join('')}</div></section>` : ''}`;
+
+  const count = () => {
+    const v = [...sel].filter(k => k[0] === 'v').length, w = sel.size - v;
+    $('#dCount').textContent = `${plural(v, 'verbe')} · ${plural(w, 'mot')} déclarés`;
+    $('#dGo').disabled = !(v >= 1 || w >= 3);
+  };
+  el.querySelector('.card').addEventListener('click', e => {
+    const b = e.target.closest('.ditem'); if (!b) return;
+    const k = b.dataset.k; sel.has(k) ? sel.delete(k) : sel.add(k);
+    b.classList.toggle('on', sel.has(k)); b.querySelector('.check').classList.toggle('on', sel.has(k)); count();
+  });
+  $('#dGo').onclick = () => {
+    const vs = [...sel].filter(k => k[0] === 'v').sort((a, b) => item(a).day - item(b).day), ws = [...sel].filter(k => k[0] === 'w');
+    vs.concat(ws).forEach(k => setL(k, true));
+    S.weeks[mon] = Object.assign(S.weeks[mon] || {}, { v: vs, w: ws, at: today }); save();
+    startGame(mon, vs, ws, $('#dCumul').checked);
+  };
+  count();
+}
+function startGame(mon, vs, ws, cumul) {
+  const oldV = cumul ? Object.keys(S.learned).filter(k => k[0] === 'v' && !vs.includes(k)) : [];
+  const oldW = cumul ? Object.keys(S.learned).filter(k => k[0] === 'w' && !ws.includes(k)) : [];
+  const st = [];
+  if (ws.length + oldW.length >= 3) st.push('mem');
+  if (vs.length + oldV.length) st.push('forge', 'pron');
+  if (vs.length + ws.length) st.push('scribe');
+  st.push('sprint');
+  TIMERS.forEach(clearInterval); TIMERS = []; KEYH = null;
+  G = { mon, vs, ws, oldV, oldW, cumul, st, si: 0, score: 0, n: 0, ok: 0, mist: [], combo: 0 };
+  const el = $('#view');
+  el.innerHTML = `
+    <header class="page-head"><div><div class="eyebrow">Défi · semaine du ${fmt(mon)}</div><h1>La caravane du <em>savoir</em></h1></div><button class="btn btn-ghost" data-act="nav" data-h="defi">Abandonner</button></header>
+    <div class="card route" id="route"></div>
+    <div class="gbar"><div class="score"><small>Dinars</small><b id="gsc">0</b></div><div class="combo" id="gcombo"></div></div>
+    <div id="stage"></div>`;
+  window.scrollTo(0, 0);
+  drawRoute(); stageIntro();
+}
+function drawRoute() { $('#route').innerHTML = G.st.map((s, i) => `<div class="oasis ${i < G.si ? 'done' : i === G.si ? 'cur' : ''}"><div class="o-ic">${i < G.si ? '✓' : STAGES[s].ic}</div><small>${STAGES[s].name}</small></div>`).join(''); }
+function addScore(p) { if (!G) return; G.score = Math.max(0, G.score + p); const b = $('#gsc'); if (b) { b.textContent = G.score; b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } }
+function stageIntro() {
+  const s = G.st[G.si], S0 = STAGES[s];
+  $('#stage').onclick = null;
+  $('#stage').innerHTML = `<div class="card stage-intro"><div class="si-ic">${S0.ic}</div><div class="eyebrow">Étape ${G.si + 1} sur ${G.st.length}</div><h2>${S0.name}</h2><p>${S0.desc}</p><button class="btn btn-gold" data-act="g-go">C'est parti ${IC.right}</button></div>`;
+}
+function runStage() {
+  const box = $('#stage'); box.onclick = null; $('#gcombo').textContent = '';
+  const done = (pts, detail) => {
+    KEYH = null; box.onclick = null; G.si++; drawRoute();
+    if (G.si >= G.st.length) return endGame();
+    box.innerHTML = `<div class="card stage-intro"><div class="si-ic">✨</div><div class="eyebrow">Étape terminée</div><h2>+${Math.max(0, pts)} dinars</h2>${detail ? `<p>${detail}</p>` : '<p></p>'}<button class="btn btn-gold" data-act="g-next">Étape suivante ${IC.right}</button></div>`;
+  };
+  ({ mem: stMem, forge: stForge, pron: stPron, scribe: stScribe, sprint: stSprint })[G.st[G.si]](box, done);
+}
+function stMem(box, done) {
+  let keys = shuffle(G.ws).slice(0, 6);
+  if (keys.length < 6) keys = keys.concat(shuffle(G.oldW).slice(0, 6 - keys.length));
+  const cards = shuffle(keys.flatMap(k => { const w = item(k); return [{ k, s: 'ar', h: w.ar }, { k, s: 'fr', h: w.fr }]; }));
+  box.innerHTML = `<div class="mem-grid">${cards.map((c, i) => `<button class="mem" data-i="${i}"><div class="mem-in"><div class="mem-f">${IC.mem}</div><div class="mem-b ${c.s === 'ar' ? 'ar' : ''}">${c.h}</div></div></button>`).join('')}</div><p class="muted" style="text-align:center;margin-top:18px" id="minfo">Paires trouvées : 0 / ${keys.length}</p>`;
+  let open = [], found = 0, miss = 0, busy = false; const t0 = Date.now();
+  box.onclick = e => {
+    const b = e.target.closest('.mem'); if (!b || busy || b.classList.contains('flip')) return;
+    b.classList.add('flip'); open.push(b);
+    if (open.length < 2) return;
+    busy = true; const [a, c] = open.map(x => cards[+x.dataset.i]);
+    if (a.k === c.k) {
+      setTimeout(() => {
+        open.forEach(x => x.classList.add('done')); open = []; busy = false; found++; addScore(100); sfx(true);
+        $('#minfo', box).textContent = `Paires trouvées : ${found} / ${keys.length}`;
+        if (found === keys.length) finish();
+      }, 280);
+    } else { miss++; setTimeout(() => { open.forEach(x => x.classList.remove('flip')); open = []; busy = false; }, 900); }
+  };
+  function finish() {
+    box.onclick = null;
+    const secs = Math.round((Date.now() - t0) / 1000), bonus = Math.max(0, 240 - secs * 3), malus = Math.min(found * 50, miss * 15);
+    G.n += keys.length; G.ok += keys.length; addScore(bonus - malus);
+    setTimeout(() => done(found * 100 + bonus - malus, `${secs} s · ${plural(miss, 'erreur')} · bonus vitesse +${bonus} · pénalités −${malus}`), 650);
+  }
+}
+function stForge(box, done) {
+  const pool = G.vs.length ? G.vs : G.oldV, order = shuffle(pool), R = 5;
+  let r = 0, gained = 0;
+  const next = () => {
+    if (r >= R) return done(gained, 'La forme verbale arabe = préfixe + radical + terminaison. Tu viens de la construire pièce par pièce.');
+    const v = item(order[r % order.length]).v; r++;
+    const C = conj(v), t = pick(['past', 'pres', 'pres', 'imp']), li = t === 'imp' ? rnd(5) : rnd(13), gp = t === 'imp' ? IMP_P[li] : li, target = C[t][li];
+    const head = `<div class="forge-lbl" style="margin-top:0">Pièce ${r} / ${R}</div><div class="forge-target"><span class="pr-ar">${PERS[gp].ar}</span><b>${PERS[gp].fr}</b><span class="chip gold">${TN[t]}</span><span class="vb ar">${v.ar}</span><span class="muted">${v.fr}</span></div>`;
+    if (C.full) {
+      box.innerHTML = `<div class="card forge">${head}<p class="muted" style="margin-top:8px">Verbe irrégulier : choisis directement la bonne forme.</p><div id="fq"></div></div>`;
+      const q = qConj(v, t, li);
+      runQuiz($('#fq', box), [q], { bare: true, onAnswer: ok => { G.n++; if (ok) { G.ok++; addScore(120); gained += 120; } return null; }, onDone: res => { G.mist.push(...res.mistakes); next(); } });
+      return;
+    }
+    const sets = suffixSets(v), pv = v.s.u ? DAM : FAT, pres = t === 'pres' ? uniq(PRES_PFX.map(l => l + pv)) : null;
+    let sufs = uniq(sets[t]);
+    if (sufs.length > 8) { const keep = new Set([sets[t][li], ...shuffle(sufs.filter(x => x !== sets[t][li])).slice(0, 7)]); sufs = sufs.filter(x => keep.has(x)); }
+    let sp = pres ? null : '', ss = null, locked = false;
+    box.innerHTML = `<div class="card forge">${head}
+      <div class="forge-prev" id="fp"></div>
+      ${pres ? `<div class="forge-lbl">Préfixe</div><div class="pieces" id="fpre">${pres.map(p => `<button class="piece" data-p="${p}">${p}ـ</button>`).join('')}</div>` : ''}
+      <div class="forge-lbl">Terminaison</div><div class="pieces" id="fsuf">${sufs.map(s => `<button class="piece" data-s="${s}">ـ${s}</button>`).join('')}</div>
+      <div class="btn-row" id="fbtn"><button class="btn btn-gold" id="fgo" disabled>⚒️ Forger</button></div>
+      <div class="qfeed" id="ffb"></div></div>`;
+    const stem = previewStem(v, t);
+    const prev = () => {
+      const fp = $('#fp', box);
+      fp.innerHTML = '<span>' + ((sp !== null && ss !== null) ? formHTML(buildForm(v, t, sp, ss))
+        : `${sp === null ? '<i class="ph">◌</i>' : sp ? `<span class="af">${sp}</span>` : ''}<span class="st">${stem}</span>${ss === null ? '<i class="ph">◌</i>' : `<span class="af">${ss}</span>`}`) + '</span>';
+      $('#fgo', box).disabled = sp === null || ss === null;
+    };
+    box.querySelector('.forge').onclick = e => {
+      const b = e.target.closest('.piece'); if (!b || locked) return;
+      if (b.dataset.p !== undefined) { sp = b.dataset.p; $$('#fpre .piece', box).forEach(x => x.classList.toggle('on', x === b)); }
+      else { ss = b.dataset.s; $$('#fsuf .piece', box).forEach(x => x.classList.toggle('on', x === b)); }
+      prev();
+    };
+    const forge = () => {
+      if (locked || sp === null || ss === null) return; locked = true;
+      const got = buildForm(v, t, sp, ss), ok = got.t === target.t;
+      G.n++; record(vKey(v.id), ok, { t, p: gp }); sfx(ok); save();
+      $('#fp', box).classList.add(ok ? 'ok' : 'ko');
+      const fb = $('#ffb', box);
+      if (ok) { G.ok++; addScore(120); gained += 120; fb.className = 'qfeed ok'; fb.innerHTML = 'Forgé à la perfection ! +120'; }
+      else { fb.className = 'qfeed ko'; fb.innerHTML = `La bonne forme : <span class="ar" style="font-size:34px">${formHTML(target)}</span>`; G.mist.push({ key: vKey(v.id), prompt: `${PERS[gp].fr} · ${TN[t]} · <span class="ar">${v.ar}</span>`, answer: `<span class="ar">${target.t}</span>` }); }
+      $('#fbtn', box).innerHTML = `<button class="btn btn-ghost" id="fnx">${r < R ? 'Pièce suivante' : 'Terminer la forge'} ${IC.right}</button>`;
+      $('#fnx', box).onclick = next;
+      KEYH = e => { if (e.key === 'Enter') { e.preventDefault(); next(); } };
+    };
+    $('#fgo', box).onclick = forge;
+    KEYH = e => { if (e.key === 'Enter') { e.preventDefault(); forge(); } };
+    prev();
+  };
+  next();
+}
+function stPron(box, done) {
+  const pool = shuffle(G.vs.length ? G.vs : G.oldV), qs = [];
+  for (let i = 0; i < 6; i++) { const v = item(pool[i % pool.length]).v, t = pick(['past', 'pres', 'pres', 'imp']); qs.push(qPron(v, t, t === 'imp' ? rnd(5) : rnd(13))); }
+  let gained = 0;
+  runQuiz(box, qs, {
+    onAnswer: ok => { G.n++; if (ok) { G.ok++; addScore(80); gained += 80; return 80; } return null; },
+    onDone: res => { G.mist.push(...res.mistakes); done(gained, `${res.ok} / ${res.n} personnes reconnues.`); },
+  });
+}
+function trapWord(d, toks) {
+  const C = conj(VERBS[d - 1]);
+  for (const t of ['past', 'pres', 'imp']) for (const f of C[t]) {
+    const tok = toks.find(x => strip(x) === strip(f.t));
+    if (tok) { const c = uniq(C[t].map(x => x.t)).filter(x => strip(x) !== strip(tok)); if (c.length) return pick(c); }
+  }
+  return item(pick(ALL_W.filter(k => item(k).day !== d))).ar;
+}
+function stScribe(box, done) {
+  const days = shuffle(uniq([...G.vs, ...G.ws].map(k => item(k).day))).slice(0, 3);
+  let r = 0, gained = 0;
+  const next = () => {
+    if (r >= days.length) return done(gained, `${plural(days.length, 'phrase')} reconstituée${days.length > 1 ? 's' : ''}.`);
+    const d = days[r++], [sAr, sFr] = DAYS[d - 1].s;
+    const toks = sAr.replace(/[.؟!]$/, '').split(/\s+/), trap = trapWord(d, toks);
+    const bank = shuffle(toks.map((t, i) => ({ id: i, t })).concat([{ id: 99, t: trap }]));
+    let ans = [], locked = false;
+    const draw = () => {
+      box.innerHTML = `<div class="card scribe"><div class="forge-lbl" style="margin-top:0">Phrase ${r} / ${days.length}</div><div class="fr">« ${sFr} »</div>
+        <div class="slot" id="slot">${ans.map(a => `<button class="tile" data-a="${a.id}">${a.t}</button>`).join('') || '<span class="dim" style="margin:auto;font-size:14px;direction:ltr;font-family:var(--ui)">Touche les mots dans l\'ordre de lecture (de droite à gauche)</span>'}</div>
+        <div class="bank">${bank.map(b => `<button class="tile ${ans.includes(b) ? 'used' : ''}" data-b="${b.id}">${b.t}</button>`).join('')}</div>
+        <div class="btn-row" id="sbtn"><button class="btn btn-ghost" id="sclr">Effacer</button><button class="btn btn-gold" id="sgo" ${ans.length ? '' : 'disabled'}>Vérifier</button></div><div class="qfeed" id="sfb"></div></div>`;
+      $('#sclr', box).onclick = () => { ans = []; draw(); };
+      $('#sgo', box).onclick = check;
+    };
+    const check = () => {
+      if (locked) return; locked = true;
+      const ok = ans.map(a => a.t).join(' ') === toks.join(' ');
+      G.n++; record(vKey(d), ok); sfx(ok); save();
+      $('#slot', box).classList.add(ok ? 'ok' : 'ko');
+      const fb = $('#sfb', box);
+      if (ok) { G.ok++; addScore(150); gained += 150; fb.className = 'qfeed ok'; fb.innerHTML = `Parfait, scribe ! +150 <button class="icon-btn sm" style="display:inline-grid;vertical-align:middle" data-act="say" data-t="${sAr}">${IC.spk}</button>`; }
+      else { fb.className = 'qfeed ko'; fb.innerHTML = `La phrase correcte :<div class="answer-ar">${sAr}</div>`; G.mist.push({ key: vKey(d), prompt: sFr, answer: `<span class="ar">${sAr}</span>` }); }
+      $('#sbtn', box).innerHTML = `<button class="btn btn-ghost" id="snx">${r < days.length ? 'Phrase suivante' : 'Terminer'} ${IC.right}</button>`;
+      $('#snx', box).onclick = next;
+    };
+    box.onclick = e => {
+      if (locked) return;
+      const b = e.target.closest('[data-b]'), a = e.target.closest('[data-a]');
+      if (b) { const t = bank.find(x => x.id === +b.dataset.b); if (!ans.includes(t)) { ans.push(t); draw(); } }
+      else if (a) { ans = ans.filter(x => x.id !== +a.dataset.a); draw(); }
+    };
+    draw();
+  };
+  next();
+}
+function stSprint(box, done) {
+  let keys = [...G.vs, ...G.ws];
+  if (G.oldV.length + G.oldW.length) keys = keys.concat(shuffle([...G.oldV, ...G.oldW]).slice(0, Math.max(4, Math.round(keys.length * .6))));
+  const qs = makeQs(keys, 80, ['vocab', 'meaning', 'conj', 'pron']);
+  let gained = 0;
+  runQuiz(box, qs, {
+    time: 60, auto: true, label: '',
+    onAnswer: ok => {
+      G.n++;
+      if (ok) { G.ok++; G.combo++; const m = Math.min(4, 1 + Math.floor(G.combo / 3)), p = 40 * m; addScore(p); gained += p; $('#gcombo').textContent = m > 1 ? `🔥 Combo ×${m}` : `Série : ${G.combo}`; return p; }
+      G.combo = 0; $('#gcombo').textContent = ''; return null;
+    },
+    onDone: res => { G.mist.push(...res.mistakes); done(gained, `${res.ok} bonnes réponses en 60 secondes.`); },
+  });
+}
+function endGame() {
+  const acc = pct(G.ok, G.n), stars = acc >= 90 ? 3 : acc >= 70 ? 2 : acc >= 45 ? 1 : 0;
+  const w = S.weeks[G.mon] || (S.weeks[G.mon] = { v: G.vs, w: G.ws });
+  const isRec = G.score > (w.best || 0);
+  w.best = Math.max(w.best || 0, G.score); w.stars = Math.max(w.stars || 0, stars); w.plays = (w.plays || 0) + 1; w.last = G.score;
+  S.sessions.push({ d: todayISO(), k: 'game', n: G.n, ok: G.ok, score: G.score }); logAct(1); save();
+  const ms = G.mist.slice(0, 12);
+  $('#gcombo').textContent = '';
+  $('#stage').innerHTML = `<div class="card result">
+    <div class="eyebrow">Défi terminé · arrivée à l'oasis</div>
+    <div class="stars">${[1, 2, 3].map(i => IC.star(i <= stars)).join('')}</div>
+    <h1 style="margin-top:0">${G.score} <em>dinars</em></h1>
+    <p class="muted">${G.ok} / ${G.n} réussites · précision ${acc} %${isRec ? ' · <b style="color:var(--gold2)">Nouveau record !</b>' : ` · record de la semaine : ${w.best}`}</p>
+    ${ms.length ? `<div class="mist"><div class="eyebrow" style="margin-bottom:4px">Tes erreurs à retravailler</div>${ms.map(m => `<div class="mist-row"><span>${m.prompt}</span><span>${m.answer}</span></div>`).join('')}</div>` : '<p class="muted" style="margin-top:10px">Aucune erreur, incroyable. ✨</p>'}
+    <div class="btn-row"><button class="btn btn-gold" data-act="g-replay">Rejouer</button>${ms.length ? '<button class="btn btn-ghost" data-act="g-errs">Revoir mes erreurs</button>' : ''}<button class="btn btn-ghost" data-act="nav" data-h="stats">Voir mes statistiques</button></div></div>`;
+  sfx('win'); if (stars >= 2 || isRec) confetti();
+}
+
+/* ==========================================================
+   Vue : statistiques
+   ========================================================== */
+const accColor = p => p >= 80 ? 'var(--teal)' : p >= 60 ? 'var(--gold)' : 'var(--rose)';
+function renderStats(el) {
+  const lv = ALL_V.filter(isL).length, lw = ALL_W.filter(isL).length, cd = curDay(), today = todayISO();
+  const tot = Object.values(S.srs).reduce((a, r) => ({ n: a.n + r.n, ok: a.ok + r.ok }), { n: 0, ok: 0 });
+  const acc = pct(tot.ok, tot.n), due = dueKeys().length, stk = streak();
+  const elapsed = Math.max(0, Math.min(N, cd)), gap = lv - elapsed, overall = pct(lv + lw, 200);
+  const kpi = (ic, lbl, val, sub, bar) => `<div class="card kpi"><span class="kic">${ic}</span><small>${lbl}</small><b>${val}</b><span class="muted" style="font-size:12.5px">${sub}</span>${bar != null ? `<div class="kbar"><i style="width:${bar}%"></i></div>` : ''}</div>`;
+  // activité 28 jours
+  const act = Array.from({ length: 28 }, (_, i) => { const d = addDays(today, i - 27); return { d, n: S.log[d] || 0 }; }), amax = Math.max(1, ...act.map(a => a.n));
+  // sessions
+  const ses = S.sessions.slice(-16);
+  // temps & personnes
+  const tb = t => { const x = S.tense[t], p = pct(x.ok, x.n); return `<div class="hbar"><span>${TN[t]} <span class="ar" style="color:var(--muted)">${TN_AR[t]}</span></span><div class="t"><i style="width:${x.n ? p : 0}%;background:${accColor(p)}"></i></div><b>${x.n ? p + ' %' : '—'}</b></div>`; };
+  const pc = S.pers.map((x, i) => { const p = pct(x.ok, x.n); return `<div class="pcell" style="${x.n ? `background:color-mix(in srgb, ${accColor(p)} 14%, transparent);border-color:color-mix(in srgb, ${accColor(p)} 40%, transparent)` : ''}"><span class="ar">${PERS[i].ar}</span><small>${PERS[i].fr}</small><b style="color:${x.n ? accColor(p) : 'var(--dim)'}">${x.n ? p + ' %' : '—'}</b></div>`; }).join('');
+  // Leitner
+  const boxes = [0, 0, 0, 0, 0, 0]; Object.keys(S.learned).forEach(k => boxes[S.srs[k] ? S.srs[k].b : 0]++);
+  const bmax = Math.max(1, ...boxes), bcol = ['var(--rose)', '#e88f5a', 'var(--gold)', '#c7c25a', '#7fcf9a', 'var(--teal)'];
+  // points faibles
+  const weak = Object.entries(S.srs).filter(([, r]) => r.n >= 2 && r.ok < r.n).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n).slice(0, 8);
+  const wk = Object.entries(S.weeks).filter(([, w]) => w.plays).sort((a, b) => a[0].localeCompare(b[0]));
+
+  el.innerHTML = `
+  <header class="page-head"><div><div class="eyebrow">Progression</div><h1>Tes <em>statistiques</em></h1><p class="lead">Tout ce que tu fais (leçons, check-ups, défis) est mesuré ici pour te montrer le chemin parcouru — et où insister.</p></div></header>
+  <div class="grid g5">
+    ${kpi('📜', 'Verbes appris', `${lv}<span> / ${N}</span>`, `${pct(lv, N)} % du programme`, pct(lv, N))}
+    ${kpi('🗝️', 'Mots appris', `${lw}<span> / ${ALL_W.length}</span>`, `${pct(lw, ALL_W.length)} % du vocabulaire`, pct(lw, ALL_W.length))}
+    ${kpi('🔥', 'Série en cours', `${stk}<span> j</span>`, stk ? 'jours d’affilée avec activité' : 'commence ta série aujourd’hui', null)}
+    ${kpi('🎯', 'Précision', `${tot.n ? acc : '—'}<span>${tot.n ? ' %' : ''}</span>`, `${plural(tot.n, 'réponse')} au total`, tot.n ? acc : null)}
+    ${kpi('⏳', 'Révisions dues', `${due}`, due ? 'à faire dans le check-up' : 'tout est à jour', null)}
+  </div>
+
+  <div class="grid g2 section" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)">
+    <div class="card chart" style="display:flex;gap:26px;align-items:center;flex-wrap:wrap">
+      <div class="ring" style="margin:0">${ringSVG(overall)}<div class="ring-txt"><div><b>${overall}%</b><small>du programme</small></div></div></div>
+      <div style="flex:1;min-width:200px">
+        <h2>Ta progression</h2>
+        <p class="muted" style="margin-top:6px;font-size:14px">${cd < 1 ? `Départ prévu le <b style="color:var(--text)">${fmt(S.start)}</b>.` : cd > N ? 'Programme des 50 jours terminé.' : `Tu es au <b style="color:var(--text)">jour ${cd}</b> sur ${N}.`} Arrivée prévue le <b style="color:var(--text)">${fmt(dateOfDay(N))}</b>.</p>
+        <div class="chips" style="margin-top:14px">${cd < 1 ? '<span class="chip gold">Prêt au départ</span>' : gap >= 0 ? `<span class="chip teal">${gap > 0 ? `En avance de ${plural(gap, 'verbe')}` : 'Pile dans les temps'}</span>` : `<span class="chip rose">${plural(-gap, 'verbe')} à rattraper</span>`}<span class="chip">${plural(S.sessions.filter(s => s.k === 'quiz').length, 'check-up')}</span><span class="chip">${plural(S.sessions.filter(s => s.k === 'game').length, 'défi')}</span></div>
+      </div>
+    </div>
+    <div class="card chart"><div class="section-head" style="margin:0"><h2>Activité · 28 derniers jours</h2><small>${act.reduce((a, b) => a + b.n, 0)} actions</small></div>
+      <div class="bars">${act.map(a => `<div class="b ${a.n ? '' : 'zero'}" title="${fmt(a.d)} · ${a.n} action(s)"><i style="height:${a.n ? Math.max(6, 100 * a.n / amax) : 2}%"></i><small>${parse(a.d).getDate()}</small></div>`).join('')}</div></div>
+  </div>
+
+  <div class="grid g2 section">
+    <div class="card chart"><h2>Précision par temps</h2>${['past', 'pres', 'imp'].map(tb).join('')}
+      <h2 style="margin-top:26px">Précision par personne</h2><p class="muted" style="font-size:13px;margin-top:4px">Repère les personnes qui te piègent le plus.</p><div class="pgrid">${pc}</div></div>
+    <div class="card chart"><h2>Ta mémoire</h2><p class="muted" style="font-size:13px;margin-top:4px">Répartition de tes acquis dans les boîtes de répétition espacée. Une bonne réponse fait monter d'une boîte ; une erreur renvoie au début.</p>
+      <div class="leit">${boxes.map((n, i) => `<div class="lc"><b>${n}</b><i style="height:${Math.max(3, 100 * n / bmax)}%;background:${bcol[i]}"></i><small>${BOX_LBL[i]}</small></div>`).join('')}</div>
+      <h2 style="margin-top:26px">Points faibles</h2>
+      ${weak.length ? `<div class="wlist">${weak.map(([k, r]) => { const it = item(k); return `<div class="witem" ${it.type === 'v' ? `data-act="conj" data-id="${it.v.id}"` : ''}><span class="ar">${it.ar}</span><span class="grow">${it.fr}<br><small class="muted">${it.type === 'v' ? 'verbe' : 'mot'} · jour ${it.day}</small></span><b class="pct" style="color:${accColor(pct(r.ok, r.n))}">${pct(r.ok, r.n)} %</b></div>`; }).join('')}</div>` : '<p class="muted" style="margin-top:10px;font-size:14px">Pas encore assez de données — fais quelques check-ups.</p>'}
+    </div>
+  </div>
+
+  <div class="grid g2 section">
+    <div class="card chart"><div class="section-head" style="margin:0"><h2>Check-ups & défis récents</h2><small>précision par session</small></div>
+      ${ses.length ? `<div class="bars">${ses.map(s => { const p = pct(s.ok, s.n); return `<div class="b" title="${fmt(s.d)} · ${s.k === 'game' ? 'défi' : 'check-up'} · ${p} %"><i style="height:${Math.max(4, p)}%;background:${s.k === 'game' ? 'linear-gradient(180deg,#7ee8d6,var(--teal))' : `linear-gradient(180deg,var(--gold2),var(--gold3))`}"></i><small>${p}</small></div>`; }).join('')}</div><div class="legend"><span><i class="full"></i>Check-up</span><span><i style="background:var(--teal);border:0"></i>Défi du week-end</span></div>` : '<p class="muted" style="margin-top:14px;font-size:14px">Aucune session pour l’instant.</p>'}
+    </div>
+    <div class="card chart"><h2>Défis du week-end</h2>
+      ${wk.length ? `<div class="wlist">${wk.map(([m, w]) => `<div class="witem" style="cursor:default"><span style="font-size:22px;color:var(--gold2);letter-spacing:2px;min-width:80px">${'★'.repeat(w.stars || 0)}<span class="dim">${'★'.repeat(3 - (w.stars || 0))}</span></span><span class="grow">Semaine du ${fmt(m)}<br><small class="muted">${plural(w.v.length, 'verbe')} · ${plural(w.w.length, 'mot')} · ${plural(w.plays, 'partie')}</small></span><b>${w.best}</b></div>`).join('')}</div>` : '<p class="muted" style="margin-top:14px;font-size:14px">Ton premier défi t’attend ce week-end.</p>'}
+    </div>
+  </div>
+
+  <section class="section"><div class="section-head"><h2>Le parcours des 50 jours</h2></div><div class="card pad">${journeyHTML(0)}</div></section>`;
+}
+
+/* ==========================================================
+   Réglages & sauvegarde
+   ========================================================== */
+function openSettings() {
+  CONJ_ID = null;
+  openModal(`
+    <div class="m-head"><div class="m-info"><div class="eyebrow">Réglages</div><div class="fr">Ton parcours & tes données</div></div><button class="icon-btn" data-act="close-modal">${IC.x}</button></div>
+    <div class="m-body">
+      <div class="set-row"><div><b>Date du jour 1</b><p>Jour 50 le ${fmt(dateOfDay(N))}. Modifie-la si tu commences plus tard.</p></div><input type="date" id="setStart" value="${S.start}"></div>
+      <div class="set-row"><div><b>Effets sonores</b><p>Petits sons pour les bonnes et mauvaises réponses.</p></div><label class="toggle"><input type="checkbox" id="setSnd" ${S.sound ? 'checked' : ''}><i></i></label></div>
+      <div class="set-row"><div><b>Prononciation</b><p>${VOICE ? `Voix arabe détectée : ${VOICE.name}` : 'Aucune voix arabe détectée. Microsoft Edge en propose d’office ; sinon, ajoute la langue arabe dans les paramètres de Windows.'}</p></div><button class="btn btn-ghost btn-sm" data-act="say" data-t="مَرْحَبًا، كَيْفَ حَالُكَ؟">${IC.spk} Tester</button></div>
+      <div class="set-row"><div><b>Sauvegarde</b><p>Ta progression est stockée dans ce navigateur. Exporte-la de temps en temps (ou pour changer d'ordinateur).</p></div><div style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" data-act="export">Exporter</button><button class="btn btn-ghost btn-sm" data-act="import">Importer</button><input type="file" id="impFile" accept="application/json" hidden></div></div>
+      <div class="set-row"><div><b>Tout réinitialiser</b><p>Efface toute la progression (irréversible si tu n'as pas exporté).</p></div><button class="btn btn-sm" style="background:var(--rosebg);color:var(--rose);border:1px solid rgba(242,113,107,.35)" data-act="reset">Réinitialiser</button></div>
+    </div>`, true);
+  $('#setStart').onchange = e => { if (e.target.value) { S.start = e.target.value; VDAY = null; save(); refresh(); openSettings(); toast('Date de départ mise à jour.'); } };
+  $('#setSnd').onchange = e => { S.sound = e.target.checked; save(); };
+  $('#impFile').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d.start || !d.learned) throw 0; S = Object.assign(freshState(), d); save(); closeModal(); render(); toast('Sauvegarde importée ✓'); } catch (err) { toast('Fichier invalide.'); } };
+    rd.readAsText(f);
+  };
+}
+
+/* ==========================================================
+   Actions (délégation d'événements)
+   ========================================================== */
+const ACT = {
+  conj: t => { const id = +t.dataset.id; if (id >= 1 && id <= N) openConj(id, modalOpen()); },
+  'close-modal': () => closeModal(),
+  say: t => speak(t.dataset.t),
+  flip: t => t.classList.toggle('flip'),
+  unblur: t => t.classList.toggle('blur'),
+  unblurfr: t => t.classList.toggle('show'),
+  hideforms: () => { const g = $('#cg'); g.classList.toggle('hide-forms'); $$('.cform.rev', g).forEach(x => x.classList.remove('rev')); },
+  learn: t => {
+    const k = t.dataset.k, on = !isL(k); setL(k, on); save();
+    const d = item(k).day;
+    if (on && dayState(d) === 'full') { toast(`Jour ${d} validé — bravo ! ✨`); confetti(); sfx('win'); }
+    else if (on) { toast('Ajouté à tes acquis ✓'); sfx(true); }
+    if (modalOpen() && CONJ_ID && k === vKey(CONJ_ID)) openConj(CONJ_ID, true);
+    refresh();
+  },
+  goday: t => { const d = +t.dataset.d; VDAY = d ? clampDay(d) : null; if (curView() !== 'today') location.hash = 'today'; else render(); },
+  drill: t => {
+    const d = +t.dataset.d, v = VERBS[d - 1], qs = [];
+    [['pres', rnd(13)], ['past', rnd(13)], ['imp', rnd(5)]].forEach(([tn, li]) => qs.push(qConj(v, tn, li)));
+    const t2 = pick(['past', 'pres']); qs.push(qPron(v, t2, rnd(13)));
+    [0, 1, 2].forEach(i => qs.push(qVocab(wKey(d, i), Math.random() < .5 ? 'ar' : 'fr')));
+    qs.push(qConj(v, pick(['past', 'pres']), rnd(13)));
+    runQuiz($('#drill'), qs, { onDone: res => { S.sessions.push({ d: todayISO(), k: 'quiz', n: res.n, ok: res.ok }); save(); showResult($('#drill'), res, { again: () => ACT.drill(t), noBack: true }); } });
+  },
+  quick: t => quick(t.dataset.q),
+  nav: t => go(t.dataset.h),
+  settings: () => openSettings(),
+  export: () => {
+    const b = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = `sabil-arabe-sauvegarde-${todayISO()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  },
+  import: () => $('#impFile').click(),
+  reset: () => { if (confirm('Effacer toute ta progression ? Cette action est irréversible.')) { localStorage.removeItem(KEY); S = freshState(); save(); closeModal(); VDAY = null; render(); toast('Progression réinitialisée.'); } },
+  wk: t => { DW = addDays(DW || mondayOf(todayISO()), +t.dataset.o); render(false); },
+  'g-go': () => runStage(),
+  'g-next': () => stageIntro(),
+  'g-replay': () => startGame(G.mon, G.vs, G.ws, G.cumul),
+  'g-errs': () => { const ks = uniq(G.mist.map(m => m.key)); PENDING = () => startCheckup(ks, ['vocab', 'meaning', 'conj', 'pron'], Math.max(8, ks.length * 3), 'Revoir mes erreurs du défi'); go('checkup'); },
+};
+document.addEventListener('click', e => {
+  const cf = e.target.closest('.hide-forms .cform'); if (cf) { cf.classList.add('rev'); return; }
+  const t = e.target.closest('[data-act]'); if (!t || t.disabled) return;
+  const f = ACT[t.dataset.act]; if (!f) return;
+  if (t.tagName === 'A') e.preventDefault();
+  f(t, e);
+});
+document.addEventListener('keydown', e => {
+  if (modalOpen()) {
+    if (e.key === 'Escape') closeModal();
+    else if (CONJ_ID && $('#cg') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) openConj(CONJ_ID + (e.key === 'ArrowRight' ? 1 : -1), true);
+    return;
+  }
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (KEYH) KEYH(e);
+});
+
+/* ---------- Démarrage ---------- */
+render();
+
+</script>
+</body>
+</html>
